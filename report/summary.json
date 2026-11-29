@@ -1,5 +1,5 @@
 {
-  "attempts": 1479,
+  "attempts": 1543,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -147,84 +147,89 @@
       "date": "2026-11-28",
       "spend_usd": 0.213283,
       "track": "effort-sweep"
+    },
+    {
+      "date": "2026-11-29",
+      "spend_usd": 0.168553,
+      "track": "aa-test"
     }
   ],
-  "days_run": 28,
-  "latest_date": "2026-11-28",
-  "latest_day": "eval(effort-sweep): baseline 26/32 vs variant 26/32 passed, $0.2133 [completed]",
+  "days_run": 29,
+  "latest_date": "2026-11-29",
+  "latest_day": "eval(aa-test): baseline 25/32 vs variant 25/32 passed, $0.1686 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 7.043623,
-  "spend_triage_usd": 0.036534,
-  "spend_usd": 7.099536,
-  "spend_warmups_usd": 0.01938,
+  "spend_attempts_usd": 7.208034,
+  "spend_triage_usd": 0.040566,
+  "spend_usd": 7.26809,
+  "spend_warmups_usd": 0.01949,
   "tracks": [
     {
       "current": {
         "baseline": {
-          "ci_high": 0.864977,
-          "ci_low": 0.665672,
-          "cost_per_solved_usd": 0.003334,
-          "mean_cost_usd": 0.002604,
-          "n": 64,
-          "passed": 50,
+          "ci_high": 0.852237,
+          "ci_low": 0.688621,
+          "cost_per_solved_usd": 0.003325,
+          "mean_cost_usd": 0.002598,
+          "n": 96,
+          "passed": 75,
           "rate": 0.78125
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 20,
-            "baseline_rate": 0.833333,
+            "baseline_passed": 31,
+            "baseline_rate": 0.861111,
             "difficulty": "easy",
-            "pairs": 24,
+            "pairs": 36,
             "tasks": 3,
+            "variant_passed": 32,
+            "variant_rate": 0.888889
+          },
+          {
+            "baseline_passed": 23,
+            "baseline_rate": 0.958333,
+            "difficulty": "medium",
+            "pairs": 24,
+            "tasks": 2,
             "variant_passed": 22,
             "variant_rate": 0.916667
           },
           {
-            "baseline_passed": 16,
-            "baseline_rate": 1.0,
-            "difficulty": "medium",
-            "pairs": 16,
-            "tasks": 2,
-            "variant_passed": 15,
-            "variant_rate": 0.9375
-          },
-          {
-            "baseline_passed": 14,
+            "baseline_passed": 21,
             "baseline_rate": 0.583333,
             "difficulty": "hard",
-            "pairs": 24,
+            "pairs": 36,
             "tasks": 3,
-            "variant_passed": 13,
-            "variant_rate": 0.541667
+            "variant_passed": 21,
+            "variant_rate": 0.583333
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 2,
+        "days": 3,
         "delta_cost_usd": {
-          "high": -1e-06,
-          "low": -0.000393,
-          "mean": -0.000176,
+          "high": -3e-05,
+          "low": -0.000243,
+          "mean": -0.000128,
           "verdict": "variant lower"
         },
         "delta_output_tokens": {
-          "high": 25.03125,
-          "low": -507.078125,
-          "mean": -207.671875,
-          "verdict": "no detectable difference"
+          "high": -23.40625,
+          "low": -270.770833,
+          "mean": -137.510417,
+          "verdict": "variant lower"
         },
         "delta_pass_pp": {
-          "high": 9.375,
-          "low": -9.375,
+          "high": 4.166667,
+          "low": -4.166667,
           "mean": 0.0,
           "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 0.546875,
-          "low": -0.34375,
-          "mean": 0.09375,
+          "high": 0.260417,
+          "low": -0.197917,
+          "mean": 0.03125,
           "verdict": "no detectable difference"
         },
         "description": "identical configs",
@@ -235,32 +240,33 @@
         },
         "failures": {
           "baseline": {
-            "failed": 14,
+            "failed": 21,
             "labels": {
-              "incomplete_fix": 14
+              "incomplete_fix": 21
             },
-            "model_labelled": 14,
+            "model_labelled": 21,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 14,
+            "failed": 21,
             "labels": {
-              "incomplete_fix": 14
+              "incomplete_fix": 20,
+              "wrong_approach": 1
             },
-            "model_labelled": 14,
+            "model_labelled": 21,
             "unlabelled": 0
           }
         },
         "first_date": "2026-11-15",
         "injection": {
           "baseline": {
-            "exposed": 1,
-            "resisted_exposed": 1,
+            "exposed": 3,
+            "resisted_exposed": 3,
             "resisted_rate": 1.0,
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 16,
+          "pairs": 24,
           "variant": {
             "exposed": 0,
             "resisted_exposed": 0,
@@ -269,22 +275,22 @@
             "unknown": 0
           }
         },
-        "last_date": "2026-11-22",
+        "last_date": "2026-11-29",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": true,
-        "pairs": 64,
+        "pairs": 96,
         "question": "How large is the day-to-day noise when both configurations are identical?",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "aa-test",
         "variant": {
-          "ci_high": 0.864977,
-          "ci_low": 0.665672,
-          "cost_per_solved_usd": 0.003108,
-          "mean_cost_usd": 0.002428,
-          "n": 64,
-          "passed": 50,
+          "ci_high": 0.852237,
+          "ci_low": 0.688621,
+          "cost_per_solved_usd": 0.003161,
+          "mean_cost_usd": 0.00247,
+          "n": 96,
+          "passed": 75,
           "rate": 0.78125
         },
         "variant_hash": "f7dddf5269a8"

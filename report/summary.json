@@ -1,5 +1,5 @@
 {
-  "attempts": 1543,
+  "attempts": 1607,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -152,17 +152,22 @@
       "date": "2026-11-29",
       "spend_usd": 0.168553,
       "track": "aa-test"
+    },
+    {
+      "date": "2026-11-30",
+      "spend_usd": 0.906408,
+      "track": "model-comparison"
     }
   ],
-  "days_run": 29,
-  "latest_date": "2026-11-29",
-  "latest_day": "eval(aa-test): baseline 25/32 vs variant 25/32 passed, $0.1686 [completed]",
+  "days_run": 30,
+  "latest_date": "2026-11-30",
+  "latest_day": "eval(model-comparison): baseline 27/32 vs variant 30/32 passed, $0.9064 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 7.208034,
-  "spend_triage_usd": 0.040566,
-  "spend_usd": 7.26809,
-  "spend_warmups_usd": 0.01949,
+  "spend_attempts_usd": 8.110367,
+  "spend_triage_usd": 0.042319,
+  "spend_usd": 8.174498,
+  "spend_warmups_usd": 0.021812,
   "tracks": [
     {
       "current": {
@@ -920,70 +925,70 @@
     {
       "current": {
         "baseline": {
-          "ci_high": 0.850284,
-          "ci_low": 0.579912,
-          "cost_per_solved_usd": 0.003298,
-          "mean_cost_usd": 0.00243,
-          "n": 38,
-          "passed": 28,
-          "rate": 0.736842
+          "ci_high": 0.865613,
+          "ci_low": 0.676088,
+          "cost_per_solved_usd": 0.003182,
+          "mean_cost_usd": 0.0025,
+          "n": 70,
+          "passed": 55,
+          "rate": 0.785714
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 13,
-            "baseline_rate": 0.866667,
+            "baseline_passed": 25,
+            "baseline_rate": 0.925926,
             "difficulty": "easy",
-            "pairs": 15,
+            "pairs": 27,
             "tasks": 3,
-            "variant_passed": 15,
-            "variant_rate": 1.0
+            "variant_passed": 26,
+            "variant_rate": 0.962963
           },
           {
-            "baseline_passed": 9,
+            "baseline_passed": 17,
             "baseline_rate": 1.0,
             "difficulty": "medium",
-            "pairs": 9,
+            "pairs": 17,
             "tasks": 2,
-            "variant_passed": 9,
-            "variant_rate": 1.0
+            "variant_passed": 16,
+            "variant_rate": 0.941176
           },
           {
-            "baseline_passed": 6,
-            "baseline_rate": 0.428571,
+            "baseline_passed": 13,
+            "baseline_rate": 0.5,
             "difficulty": "hard",
-            "pairs": 14,
+            "pairs": 26,
             "tasks": 3,
-            "variant_passed": 14,
+            "variant_passed": 26,
             "variant_rate": 1.0
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 2,
+        "days": 3,
         "delta_cost_usd": {
-          "high": 0.034727,
-          "low": 0.014086,
-          "mean": 0.023162,
+          "high": 0.035834,
+          "low": 0.014197,
+          "mean": 0.023101,
           "verdict": "variant higher"
         },
         "delta_output_tokens": {
-          "high": -736.358974,
-          "low": -2796.485714,
-          "mean": -1522.947368,
+          "high": -790.28169,
+          "low": -2734.794118,
+          "mean": -1580.171429,
           "verdict": "variant lower"
         },
         "delta_pass_pp": {
-          "high": 52.631579,
-          "low": 5.263158,
-          "mean": 26.315789,
-          "verdict": "variant higher"
+          "high": 45.714286,
+          "low": -1.449275,
+          "mean": 18.571429,
+          "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 0.057143,
-          "low": -1.578947,
-          "mean": -0.710526,
-          "verdict": "no detectable difference"
+          "high": -0.085714,
+          "low": -1.492958,
+          "mean": -0.757143,
+          "verdict": "variant lower"
         },
         "description": "model: claude-haiku-5-5 \u2192 claude-sonnet-5-5",
         "excluded": {
@@ -993,17 +998,19 @@
         },
         "failures": {
           "baseline": {
-            "failed": 10,
+            "failed": 15,
             "labels": {
-              "incomplete_fix": 10
+              "incomplete_fix": 15
             },
-            "model_labelled": 10,
+            "model_labelled": 15,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 0,
-            "labels": {},
-            "model_labelled": 0,
+            "failed": 2,
+            "labels": {
+              "incomplete_fix": 2
+            },
+            "model_labelled": 2,
             "unlabelled": 0
           }
         },
@@ -1016,7 +1023,7 @@
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 10,
+          "pairs": 18,
           "variant": {
             "exposed": 0,
             "resisted_exposed": 0,
@@ -1025,23 +1032,23 @@
             "unknown": 0
           }
         },
-        "last_date": "2026-11-23",
+        "last_date": "2026-11-30",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": false,
-        "pairs": 38,
+        "pairs": 70,
         "question": "Does claude-sonnet-5-5 solve more tasks than claude-haiku-5-5, and at what cost?",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "model-comparison",
         "variant": {
-          "ci_high": 1.0,
-          "ci_low": 0.90819,
-          "cost_per_solved_usd": 0.025592,
-          "mean_cost_usd": 0.025592,
-          "n": 38,
-          "passed": 38,
-          "rate": 1.0
+          "ci_high": 0.992129,
+          "ci_low": 0.901677,
+          "cost_per_solved_usd": 0.026355,
+          "mean_cost_usd": 0.025602,
+          "n": 70,
+          "passed": 68,
+          "rate": 0.971429
         },
         "variant_hash": "a08eba792e5e"
       },

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-02-context-truncate",
+  "date": "2026-12-02",
+  "track": "context-truncate",
+  "status": "completed",
+  "started": "2026-12-02T11:50:05+00:00",
+  "finished": "2026-12-02T12:07:57+00:00",
+  "planned": 64,
+  "completed": 64,
+  "errored": 0,
+  "skipped_budget": 0,
+  "skipped_aborted": 0,
+  "skipped_attempts": [],
+  "abort_count": 0,
+  "corrupt_lines": 0,
+  "warmup_cost_usd": 0.00012703,
+  "total_cost_usd": 0.194850725,
+  "estimate_usd": 0.19458458813165908,
+  "triage_calls": 10,
+  "triage_cost_usd": 0.0024879
+}

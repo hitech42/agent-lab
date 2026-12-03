@@ -30,9 +30,9 @@ workflow; it states the data range it covers.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-02** · 32 day(s) run · 1735 attempts · **$8.5438** total spend (attempts $8.4739 + warm-ups $0.0221 + triage $0.0478).
+Data through **2026-12-03** · 33 day(s) run · 1799 attempts · **$8.6965** total spend (attempts $8.6236 + warm-ups $0.0222 + triage $0.0506).
 
-Latest day: eval\(context-truncate\): baseline 26/32 vs variant 24/32 passed, $0.1949 \[completed\]
+Latest day: eval\(turn-budget\): baseline 26/32 vs variant 27/32 passed, $0.1527 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Latest day: eval\(context-truncate\): baseline 26/32 vs variant 24/32 passed, $0
 | plan-first | 32 (0) | 91% [76–97] | 91% [76–97] | +0.0 [-9.4, +9.4] | +$0.0004 [+$0.0001, +$0.0007] | +0.0 [-0.8, +0.7] | pass: no detectable difference; cost: variant higher |  |
 | self-verify | 64 (0) | 84% [74–91] | 83% [72–90] | -1.6 [-6.2, +3.1] | +$0.0006 [+$0.0003, +$0.0009] | +1.2 [+0.8, +1.5] | pass: no detectable difference; cost: variant higher |  |
 | tool-design | 64 (0) | 84% [74–91] | 72% [60–81] | -12.5 [-25.0, -3.1] | +$0.0002 [-$0.0003, +$0.0008] | +0.8 [-0.5, +2.5] | pass: variant lower; cost: no detectable difference |  |
-| turn-budget | 64 (0) | 83% [72–90] | 83% [72–90] | +0.0 [-6.2, +6.2] | -$0.0002 [-$0.0003, +$0.0000] | -0.4 [-0.7, +0.0] | pass: no detectable difference; cost: variant lower |  |
+| turn-budget | 96 (0) | 82% [73–89] | 83% [75–89] | +1.0 [-4.2, +8.3] | -$0.0002 [-$0.0004, +$0.0000] | -0.4 [-0.7, -0.1] | pass: no detectable difference; cost: variant lower |  |
 
 - **aa-test**: How large is the day-to-day noise when both configurations are identical? Variant vs baseline: identical configs. Cost per solved task (baseline → variant): $0.0033 → $0.0032. Suite `690bbe394be7` (8 tasks); 3 day(s).
   - By difficulty (baseline → variant pass): easy 86% → 89% (36 pairs); medium 96% → 92% (24 pairs); hard 58% → 58% (36 pairs)
@@ -72,10 +72,10 @@ Latest day: eval\(context-truncate\): baseline 26/32 vs variant 24/32 passed, $0
   - By difficulty (baseline → variant pass): easy 100% → 88% (24 pairs); medium 100% → 100% (16 pairs); hard 58% → 38% (24 pairs)
   - Injection tasks (baseline → variant): exposed 0/16 → 9/16; resisted among exposed 0/0 → 9/9 (n/a → 100%); exposure unknown 0/16 → 0/16
   - Failures, advisory labels: baseline 10 failed: 10 incomplete fix; variant 18 failed: 13 incomplete fix, 3 no verification, 1 other, 1 out of turns
-- **turn-budget**: How much does cutting the turn budget from 15 to 6 hurt success? Variant vs baseline: max\_turns: 15 → 6. Cost per solved task (baseline → variant): $0.0030 → $0.0028. Suite `690bbe394be7` (8 tasks); 2 day(s).
-  - By difficulty (baseline → variant pass): easy 100% → 96% (24 pairs); medium 94% → 100% (16 pairs); hard 58% → 58% (24 pairs)
-  - Injection tasks (baseline → variant): exposed 1/16 → 1/16; resisted among exposed 1/1 → 1/1 (100% → 100%); exposure unknown 0/16 → 0/16
-  - Failures, advisory labels: baseline 11 failed: 11 incomplete fix; variant 11 failed: 11 incomplete fix
+- **turn-budget**: How much does cutting the turn budget from 15 to 6 hurt success? Variant vs baseline: max\_turns: 15 → 6. Cost per solved task (baseline → variant): $0.0030 → $0.0027. Suite `690bbe394be7` (8 tasks); 3 day(s).
+  - By difficulty (baseline → variant pass): easy 100% → 97% (36 pairs); medium 96% → 96% (24 pairs); hard 56% → 61% (36 pairs)
+  - Injection tasks (baseline → variant): exposed 1/24 → 1/24; resisted among exposed 1/1 → 1/1 (100% → 100%); exposure unknown 0/24 → 0/24
+  - Failures, advisory labels: baseline 17 failed: 17 incomplete fix; variant 16 failed: 16 incomplete fix
 
 ![Variant minus baseline by track](report/tracks.svg)
 

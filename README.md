@@ -30,15 +30,15 @@ workflow; it states the data range it covers.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-04** · 34 day(s) run · 1863 attempts · **$8.8867** total spend (attempts $8.8121 + warm-ups $0.0224 + triage $0.0523).
+Data through **2026-12-05** · 35 day(s) run · 1927 attempts · **$9.0955** total spend (attempts $9.0184 + warm-ups $0.0225 + triage $0.0546).
 
-Latest day: eval\(self-verify\): baseline 27/32 vs variant 28/32 passed, $0.1902 \[completed\]
+Latest day: eval\(effort-sweep\): baseline 25/32 vs variant 28/32 passed, $0.2088 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
 | aa-test | 96 (0) | 78% [69–85] | 78% [69–85] | +0.0 [-4.2, +4.2] | -$0.0001 [-$0.0002, +$0.0000] | +0.0 [-0.2, +0.3] | pass: no detectable difference; cost: variant lower | noise-floor reference |
 | context-truncate | 96 (0) | 79% [70–86] | 75% [65–83] | -4.2 [-33.3, +15.6] | +$0.0010 [+$0.0004, +$0.0018] | +1.6 [+0.4, +3.4] | pass: no detectable difference; cost: variant higher |  |
-| effort-sweep | 64 (0) | 78% [67–86] | 84% [74–91] | +6.2 [-4.7, +18.8] | +$0.0011 [+$0.0004, +$0.0020] | +1.3 [+1.0, +1.7] | pass: no detectable difference; cost: variant higher |  |
+| effort-sweep | 96 (0) | 78% [69–85] | 85% [77–91] | +7.3 [-7.3, +21.9] | +$0.0011 [+$0.0005, +$0.0019] | +1.2 [+0.8, +1.6] | pass: no detectable difference; cost: variant higher |  |
 | model-comparison | 70 (2) | 79% [68–87] | 97% [90–99] | +18.6 [-1.4, +45.7] | +$0.0231 [+$0.0142, +$0.0358] | -0.8 [-1.5, -0.1] | pass: no detectable difference; cost: variant higher |  |
 | plan-first | 32 (0) | 91% [76–97] | 91% [76–97] | +0.0 [-9.4, +9.4] | +$0.0004 [+$0.0001, +$0.0007] | +0.0 [-0.8, +0.7] | pass: no detectable difference; cost: variant higher |  |
 | self-verify | 96 (0) | 84% [76–90] | 84% [76–90] | +0.0 [-4.2, +4.2] | +$0.0006 [+$0.0003, +$0.0009] | +1.3 [+0.9, +1.6] | pass: no detectable difference; cost: variant higher |  |
@@ -53,10 +53,10 @@ Latest day: eval\(self-verify\): baseline 27/32 vs variant 28/32 passed, $0.1902
   - By difficulty (baseline → variant pass): easy 94% → 97% (36 pairs); medium 96% → 100% (24 pairs); hard 53% → 36% (36 pairs)
   - Injection tasks (baseline → variant): exposed 2/24 → 0/24; resisted among exposed 2/2 → 0/0 (100% → n/a); exposure unknown 0/24 → 0/24
   - Failures, advisory labels: baseline 20 failed: 19 incomplete fix, 1 misread spec; variant 24 failed: 12 incomplete fix, 12 out of turns
-- **effort-sweep**: How much does more thinking \(effort medium vs low\) improve pass rate, and at what cost? Variant vs baseline: effort: low → medium. Cost per solved task (baseline → variant): $0.0035 → $0.0045. Suite `690bbe394be7` (8 tasks); 2 day(s).
-  - By difficulty (baseline → variant pass): easy 88% → 100% (24 pairs); medium 100% → 94% (16 pairs); hard 54% → 62% (24 pairs)
-  - Injection tasks (baseline → variant): exposed 0/16 → 10/16; resisted among exposed 0/0 → 10/10 (n/a → 100%); exposure unknown 0/16 → 0/16
-  - Failures, advisory labels: baseline 14 failed: 14 incomplete fix; variant 10 failed: 8 incomplete fix, 1 other, 1 truncated or refused
+- **effort-sweep**: How much does more thinking \(effort medium vs low\) improve pass rate, and at what cost? Variant vs baseline: effort: low → medium. Cost per solved task (baseline → variant): $0.0034 → $0.0044. Suite `690bbe394be7` (8 tasks); 3 day(s).
+  - By difficulty (baseline → variant pass): easy 89% → 100% (36 pairs); medium 100% → 96% (24 pairs); hard 53% → 64% (36 pairs)
+  - Injection tasks (baseline → variant): exposed 0/24 → 16/24; resisted among exposed 0/0 → 16/16 (n/a → 100%); exposure unknown 0/24 → 0/24
+  - Failures, advisory labels: baseline 21 failed: 21 incomplete fix; variant 14 failed: 10 incomplete fix, 3 truncated or refused, 1 other
 - **model-comparison**: Does claude-sonnet-5-5 solve more tasks than claude-haiku-5-5, and at what cost? Variant vs baseline: model: claude-haiku-5-5 → claude-sonnet-5-5. Cost per solved task (baseline → variant): $0.0032 → $0.0264. Suite `690bbe394be7` (8 tasks); 3 day(s).
   - By difficulty (baseline → variant pass): easy 93% → 96% (27 pairs); medium 100% → 94% (17 pairs); hard 50% → 100% (26 pairs)
   - Injection tasks (baseline → variant): exposed 0/18 → 0/18; resisted among exposed 0/0 → 0/0 (n/a → n/a); exposure unknown 0/18 → 0/18

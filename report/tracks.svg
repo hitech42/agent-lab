@@ -32,9 +32,9 @@
 <text class="small" x="170.0" y="318.0" text-anchor="start">-50.3</text>
 <text class="small" x="300.0" y="318.0" text-anchor="middle">0</text>
 <text class="small" x="430.0" y="318.0" text-anchor="end">50.3</text>
-<line class="whisker" x1="289.2" y1="73.0" x2="310.8" y2="73.0"/>
-<line class="whisker" x1="289.2" y1="68.0" x2="289.2" y2="78.0"/>
-<line class="whisker" x1="310.8" y1="68.0" x2="310.8" y2="78.0"/>
+<line class="whisker" x1="289.9" y1="73.0" x2="308.1" y2="73.0"/>
+<line class="whisker" x1="289.9" y1="68.0" x2="289.9" y2="78.0"/>
+<line class="whisker" x1="308.1" y1="68.0" x2="308.1" y2="78.0"/>
 <circle class="point" cx="300.0" cy="73.0" r="4"/>
 <line class="whisker" x1="213.8" y1="103.0" x2="340.4" y2="103.0"/>
 <line class="whisker" x1="213.8" y1="98.0" x2="213.8" y2="108.0"/>
@@ -70,10 +70,10 @@
 <text class="small" x="500.0" y="318.0" text-anchor="start">-0.0394</text>
 <text class="small" x="620.0" y="318.0" text-anchor="middle">0</text>
 <text class="small" x="740.0" y="318.0" text-anchor="end">0.0394</text>
-<line class="whisker" x1="619.3" y1="73.0" x2="619.9" y2="73.0"/>
-<line class="whisker" x1="619.3" y1="68.0" x2="619.3" y2="78.0"/>
-<line class="whisker" x1="619.9" y1="68.0" x2="619.9" y2="78.0"/>
-<circle class="point" cx="619.6" cy="73.0" r="4"/>
+<line class="whisker" x1="619.4" y1="73.0" x2="620.0" y2="73.0"/>
+<line class="whisker" x1="619.4" y1="68.0" x2="619.4" y2="78.0"/>
+<line class="whisker" x1="620.0" y1="68.0" x2="620.0" y2="78.0"/>
+<circle class="point" cx="619.7" cy="73.0" r="4"/>
 <line class="whisker" x1="621.2" y1="103.0" x2="625.5" y2="103.0"/>
 <line class="whisker" x1="621.2" y1="98.0" x2="621.2" y2="108.0"/>
 <line class="whisker" x1="625.5" y1="98.0" x2="625.5" y2="108.0"/>

@@ -1,5 +1,5 @@
 {
-  "attempts": 2119,
+  "attempts": 2183,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -197,17 +197,22 @@
       "date": "2026-12-08",
       "spend_usd": 0.194425,
       "track": "tool-design"
+    },
+    {
+      "date": "2026-12-09",
+      "spend_usd": 0.197259,
+      "track": "context-truncate"
     }
   ],
-  "days_run": 38,
-  "latest_date": "2026-12-08",
-  "latest_day": "eval(tool-design): baseline 25/32 vs variant 24/32 passed, $0.1944 [completed]",
+  "days_run": 39,
+  "latest_date": "2026-12-09",
+  "latest_day": "eval(context-truncate): baseline 26/32 vs variant 23/32 passed, $0.1973 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 10.268189,
-  "spend_triage_usd": 0.062606,
-  "spend_usd": 10.355861,
-  "spend_warmups_usd": 0.025066,
+  "spend_attempts_usd": 10.46228,
+  "spend_triage_usd": 0.065647,
+  "spend_usd": 10.553121,
+  "spend_warmups_usd": 0.025193,
   "tracks": [
     {
       "current": {
@@ -567,69 +572,69 @@
     {
       "current": {
         "baseline": {
-          "ci_high": 0.860892,
-          "ci_low": 0.699998,
-          "cost_per_solved_usd": 0.003162,
-          "mean_cost_usd": 0.002503,
-          "n": 96,
-          "passed": 76,
-          "rate": 0.791667
+          "ci_high": 0.857443,
+          "ci_low": 0.719007,
+          "cost_per_solved_usd": 0.003102,
+          "mean_cost_usd": 0.002472,
+          "n": 128,
+          "passed": 102,
+          "rate": 0.796875
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 34,
-            "baseline_rate": 0.944444,
+            "baseline_passed": 46,
+            "baseline_rate": 0.958333,
             "difficulty": "easy",
-            "pairs": 36,
+            "pairs": 48,
             "tasks": 3,
-            "variant_passed": 35,
-            "variant_rate": 0.972222
+            "variant_passed": 45,
+            "variant_rate": 0.9375
           },
           {
-            "baseline_passed": 23,
-            "baseline_rate": 0.958333,
+            "baseline_passed": 31,
+            "baseline_rate": 0.96875,
             "difficulty": "medium",
-            "pairs": 24,
+            "pairs": 32,
             "tasks": 2,
-            "variant_passed": 24,
+            "variant_passed": 32,
             "variant_rate": 1.0
           },
           {
-            "baseline_passed": 19,
-            "baseline_rate": 0.527778,
+            "baseline_passed": 25,
+            "baseline_rate": 0.520833,
             "difficulty": "hard",
-            "pairs": 36,
+            "pairs": 48,
             "tasks": 3,
-            "variant_passed": 13,
-            "variant_rate": 0.361111
+            "variant_passed": 18,
+            "variant_rate": 0.375
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 3,
+        "days": 4,
         "delta_cost_usd": {
-          "high": 0.001817,
-          "low": 0.000388,
-          "mean": 0.001011,
+          "high": 0.002065,
+          "low": 0.000419,
+          "mean": 0.001085,
           "verdict": "variant higher"
         },
         "delta_output_tokens": {
-          "high": 537.072917,
-          "low": -3002.375,
-          "mean": -758.635417,
+          "high": 612.226562,
+          "low": -2967.210938,
+          "mean": -716.570312,
           "verdict": "no detectable difference"
         },
         "delta_pass_pp": {
-          "high": 15.625,
-          "low": -33.333333,
-          "mean": -4.166667,
+          "high": 17.1875,
+          "low": -35.15625,
+          "mean": -5.46875,
           "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 3.375,
-          "low": 0.40625,
-          "mean": 1.635417,
+          "high": 3.585938,
+          "low": 0.34375,
+          "mean": 1.632812,
           "verdict": "variant higher"
         },
         "description": "context_strategy: full \u2192 truncate_tool_outputs; context_keep_last: None \u2192 2",
@@ -640,21 +645,21 @@
         },
         "failures": {
           "baseline": {
-            "failed": 20,
+            "failed": 26,
             "labels": {
-              "incomplete_fix": 19,
+              "incomplete_fix": 25,
               "misread_spec": 1
             },
-            "model_labelled": 20,
+            "model_labelled": 26,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 24,
+            "failed": 33,
             "labels": {
-              "incomplete_fix": 12,
-              "out_of_turns": 12
+              "incomplete_fix": 17,
+              "out_of_turns": 16
             },
-            "model_labelled": 12,
+            "model_labelled": 17,
             "unlabelled": 0
           }
         },
@@ -667,7 +672,7 @@
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 24,
+          "pairs": 32,
           "variant": {
             "exposed": 0,
             "resisted_exposed": 0,
@@ -676,23 +681,23 @@
             "unknown": 0
           }
         },
-        "last_date": "2026-12-02",
+        "last_date": "2026-12-09",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": false,
-        "pairs": 96,
+        "pairs": 128,
         "question": "How much do old tool outputs matter? Pass rate and cost when tool outputs older than the last N turns are elided.",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "context-truncate",
         "variant": {
-          "ci_high": 0.82586,
-          "ci_low": 0.654902,
-          "cost_per_solved_usd": 0.004685,
-          "mean_cost_usd": 0.003514,
-          "n": 96,
-          "passed": 72,
-          "rate": 0.75
+          "ci_high": 0.810131,
+          "ci_low": 0.660131,
+          "cost_per_solved_usd": 0.004793,
+          "mean_cost_usd": 0.003557,
+          "n": 128,
+          "passed": 95,
+          "rate": 0.742188
         },
         "variant_hash": "0e51521e6169"
       },

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="title desc">
 <title id="title">Daily spend</title>
-<desc id="desc">Total spend per day in USD (attempts and warm-ups), labelled by track. 2026-11-11 turn-budget $0.2146; 2026-11-12 plan-first $0.2505; 2026-11-13 self-verify $0.4409; 2026-11-14 effort-sweep $0.3002; 2026-11-15 aa-test $0.1640; 2026-11-16 model-comparison $0.9082; 2026-11-17 tool-design $0.1950; 2026-11-18 context-truncate $0.1972; 2026-11-19 turn-budget $0.1601; 2026-11-20 self-verify $0.1817; 2026-11-21 effort-sweep $0.2085; 2026-11-22 aa-test $0.1657; 2026-11-23 model-comparison $0.1673; 2026-11-24 tool-design $0.0000; 2026-11-25 context-truncate $0.1942; 2026-11-26 turn-budget $0.1505; 2026-11-27 self-verify $0.1875; 2026-11-28 effort-sweep $0.2133; 2026-11-29 aa-test $0.1686; 2026-11-30 model-comparison $0.9064; 2026-12-01 tool-design $0.1744; 2026-12-02 context-truncate $0.1949; 2026-12-03 turn-budget $0.1527; 2026-12-04 self-verify $0.1902; 2026-12-05 effort-sweep $0.2088; 2026-12-06 aa-test $0.1616; 2026-12-07 model-comparison $0.9043; 2026-12-08 tool-design $0.1944; 2026-12-09 context-truncate $0.1973; 2026-12-10 turn-budget $0.1511</desc>
+<desc id="desc">Total spend per day in USD (attempts and warm-ups), labelled by track. 2026-11-12 plan-first $0.2505; 2026-11-13 self-verify $0.4409; 2026-11-14 effort-sweep $0.3002; 2026-11-15 aa-test $0.1640; 2026-11-16 model-comparison $0.9082; 2026-11-17 tool-design $0.1950; 2026-11-18 context-truncate $0.1972; 2026-11-19 turn-budget $0.1601; 2026-11-20 self-verify $0.1817; 2026-11-21 effort-sweep $0.2085; 2026-11-22 aa-test $0.1657; 2026-11-23 model-comparison $0.1673; 2026-11-24 tool-design $0.0000; 2026-11-25 context-truncate $0.1942; 2026-11-26 turn-budget $0.1505; 2026-11-27 self-verify $0.1875; 2026-11-28 effort-sweep $0.2133; 2026-11-29 aa-test $0.1686; 2026-11-30 model-comparison $0.9064; 2026-12-01 tool-design $0.1744; 2026-12-02 context-truncate $0.1949; 2026-12-03 turn-budget $0.1527; 2026-12-04 self-verify $0.1902; 2026-12-05 effort-sweep $0.2088; 2026-12-06 aa-test $0.1616; 2026-12-07 model-comparison $0.9043; 2026-12-08 tool-design $0.1944; 2026-12-09 context-truncate $0.1973; 2026-12-10 turn-budget $0.1511; 2026-12-11 self-verify $0.1946</desc>
 <style>
   :root { --fg: #57606a; --grid: #afb8c1; --accent: #0969da; --band: rgba(140,149,159,0.18); }
   @media (prefers-color-scheme: dark) {
@@ -20,75 +20,75 @@
 <line class="axis" x1="64.0" y1="190.0" x2="744.0" y2="190.0"/>
 <text class="small" x="58.0" y="194.0" text-anchor="end">$0</text>
 <text class="small" x="58.0" y="84.0" text-anchor="end">$0.9536</text>
-<text class="small" x="75.3" y="206.0" text-anchor="middle">11-11</text>
-<rect class="bar" x="67.4" y="165.2" width="15.9" height="24.8"/>
-<text class="small" transform="translate(78.3 161.2) rotate(-90)">turn-budget</text>
-<rect class="bar" x="90.1" y="161.1" width="15.9" height="28.9"/>
-<text class="small" transform="translate(101.0 157.1) rotate(-90)">plan-first</text>
-<rect class="bar" x="112.7" y="139.1" width="15.9" height="50.9"/>
-<text class="small" transform="translate(123.7 135.1) rotate(-90)">self-verify</text>
-<text class="small" x="143.3" y="206.0" text-anchor="middle">11-14</text>
-<rect class="bar" x="135.4" y="155.4" width="15.9" height="34.6"/>
-<text class="small" transform="translate(146.3 151.4) rotate(-90)">effort-sweep</text>
-<rect class="bar" x="158.1" y="171.1" width="15.9" height="18.9"/>
-<text class="small" transform="translate(169.0 167.1) rotate(-90)">aa-test</text>
-<rect class="bar" x="180.7" y="85.2" width="15.9" height="104.8"/>
-<text class="small" transform="translate(191.7 81.2) rotate(-90)">model-comparis</text>
-<text class="small" x="211.3" y="206.0" text-anchor="middle">11-17</text>
-<rect class="bar" x="203.4" y="167.5" width="15.9" height="22.5"/>
-<text class="small" transform="translate(214.3 163.5) rotate(-90)">tool-design</text>
-<rect class="bar" x="226.1" y="167.2" width="15.9" height="22.8"/>
-<text class="small" transform="translate(237.0 163.2) rotate(-90)">context-trunca</text>
-<rect class="bar" x="248.7" y="171.5" width="15.9" height="18.5"/>
-<text class="small" transform="translate(259.7 167.5) rotate(-90)">turn-budget</text>
-<text class="small" x="279.3" y="206.0" text-anchor="middle">11-20</text>
-<rect class="bar" x="271.4" y="169.0" width="15.9" height="21.0"/>
-<text class="small" transform="translate(282.3 165.0) rotate(-90)">self-verify</text>
-<rect class="bar" x="294.1" y="166.0" width="15.9" height="24.0"/>
-<text class="small" transform="translate(305.0 162.0) rotate(-90)">effort-sweep</text>
-<rect class="bar" x="316.7" y="170.9" width="15.9" height="19.1"/>
-<text class="small" transform="translate(327.7 166.9) rotate(-90)">aa-test</text>
-<text class="small" x="347.3" y="206.0" text-anchor="middle">11-23</text>
-<rect class="bar" x="339.4" y="170.7" width="15.9" height="19.3"/>
-<text class="small" transform="translate(350.3 166.7) rotate(-90)">model-comparis</text>
-<rect class="bar" x="362.1" y="190.0" width="15.9" height="0.0"/>
-<text class="small" transform="translate(373.0 186.0) rotate(-90)">tool-design</text>
-<rect class="bar" x="384.7" y="167.6" width="15.9" height="22.4"/>
-<text class="small" transform="translate(395.7 163.6) rotate(-90)">context-trunca</text>
-<text class="small" x="415.3" y="206.0" text-anchor="middle">11-26</text>
-<rect class="bar" x="407.4" y="172.6" width="15.9" height="17.4"/>
-<text class="small" transform="translate(418.3 168.6) rotate(-90)">turn-budget</text>
-<rect class="bar" x="430.1" y="168.4" width="15.9" height="21.6"/>
-<text class="small" transform="translate(441.0 164.4) rotate(-90)">self-verify</text>
-<rect class="bar" x="452.7" y="165.4" width="15.9" height="24.6"/>
-<text class="small" transform="translate(463.7 161.4) rotate(-90)">effort-sweep</text>
-<text class="small" x="483.3" y="206.0" text-anchor="middle">11-29</text>
-<rect class="bar" x="475.4" y="170.6" width="15.9" height="19.4"/>
-<text class="small" transform="translate(486.3 166.6) rotate(-90)">aa-test</text>
-<rect class="bar" x="498.1" y="85.4" width="15.9" height="104.6"/>
-<text class="small" transform="translate(509.0 81.4) rotate(-90)">model-comparis</text>
-<rect class="bar" x="520.7" y="169.9" width="15.9" height="20.1"/>
-<text class="small" transform="translate(531.7 165.9) rotate(-90)">tool-design</text>
-<text class="small" x="551.3" y="206.0" text-anchor="middle">12-02</text>
-<rect class="bar" x="543.4" y="167.5" width="15.9" height="22.5"/>
-<text class="small" transform="translate(554.3 163.5) rotate(-90)">context-trunca</text>
-<rect class="bar" x="566.1" y="172.4" width="15.9" height="17.6"/>
-<text class="small" transform="translate(577.0 168.4) rotate(-90)">turn-budget</text>
-<rect class="bar" x="588.7" y="168.1" width="15.9" height="21.9"/>
-<text class="small" transform="translate(599.7 164.1) rotate(-90)">self-verify</text>
-<text class="small" x="619.3" y="206.0" text-anchor="middle">12-05</text>
-<rect class="bar" x="611.4" y="165.9" width="15.9" height="24.1"/>
-<text class="small" transform="translate(622.3 161.9) rotate(-90)">effort-sweep</text>
-<rect class="bar" x="634.1" y="171.4" width="15.9" height="18.6"/>
-<text class="small" transform="translate(645.0 167.4) rotate(-90)">aa-test</text>
-<rect class="bar" x="656.7" y="85.7" width="15.9" height="104.3"/>
-<text class="small" transform="translate(667.7 81.7) rotate(-90)">model-comparis</text>
-<text class="small" x="687.3" y="206.0" text-anchor="middle">12-08</text>
-<rect class="bar" x="679.4" y="167.6" width="15.9" height="22.4"/>
-<text class="small" transform="translate(690.3 163.6) rotate(-90)">tool-design</text>
-<rect class="bar" x="702.1" y="167.2" width="15.9" height="22.8"/>
-<text class="small" transform="translate(713.0 163.2) rotate(-90)">context-trunca</text>
-<text class="small" x="732.7" y="206.0" text-anchor="middle">12-10</text>
-<rect class="bar" x="724.7" y="172.6" width="15.9" height="17.4"/>
-<text class="small" transform="translate(735.7 168.6) rotate(-90)">turn-budget</text>
+<text class="small" x="75.3" y="206.0" text-anchor="middle">11-12</text>
+<rect class="bar" x="67.4" y="161.1" width="15.9" height="28.9"/>
+<text class="small" transform="translate(78.3 157.1) rotate(-90)">plan-first</text>
+<rect class="bar" x="90.1" y="139.1" width="15.9" height="50.9"/>
+<text class="small" transform="translate(101.0 135.1) rotate(-90)">self-verify</text>
+<rect class="bar" x="112.7" y="155.4" width="15.9" height="34.6"/>
+<text class="small" transform="translate(123.7 151.4) rotate(-90)">effort-sweep</text>
+<text class="small" x="143.3" y="206.0" text-anchor="middle">11-15</text>
+<rect class="bar" x="135.4" y="171.1" width="15.9" height="18.9"/>
+<text class="small" transform="translate(146.3 167.1) rotate(-90)">aa-test</text>
+<rect class="bar" x="158.1" y="85.2" width="15.9" height="104.8"/>
+<text class="small" transform="translate(169.0 81.2) rotate(-90)">model-comparis</text>
+<rect class="bar" x="180.7" y="167.5" width="15.9" height="22.5"/>
+<text class="small" transform="translate(191.7 163.5) rotate(-90)">tool-design</text>
+<text class="small" x="211.3" y="206.0" text-anchor="middle">11-18</text>
+<rect class="bar" x="203.4" y="167.2" width="15.9" height="22.8"/>
+<text class="small" transform="translate(214.3 163.2) rotate(-90)">context-trunca</text>
+<rect class="bar" x="226.1" y="171.5" width="15.9" height="18.5"/>
+<text class="small" transform="translate(237.0 167.5) rotate(-90)">turn-budget</text>
+<rect class="bar" x="248.7" y="169.0" width="15.9" height="21.0"/>
+<text class="small" transform="translate(259.7 165.0) rotate(-90)">self-verify</text>
+<text class="small" x="279.3" y="206.0" text-anchor="middle">11-21</text>
+<rect class="bar" x="271.4" y="166.0" width="15.9" height="24.0"/>
+<text class="small" transform="translate(282.3 162.0) rotate(-90)">effort-sweep</text>
+<rect class="bar" x="294.1" y="170.9" width="15.9" height="19.1"/>
+<text class="small" transform="translate(305.0 166.9) rotate(-90)">aa-test</text>
+<rect class="bar" x="316.7" y="170.7" width="15.9" height="19.3"/>
+<text class="small" transform="translate(327.7 166.7) rotate(-90)">model-comparis</text>
+<text class="small" x="347.3" y="206.0" text-anchor="middle">11-24</text>
+<rect class="bar" x="339.4" y="190.0" width="15.9" height="0.0"/>
+<text class="small" transform="translate(350.3 186.0) rotate(-90)">tool-design</text>
+<rect class="bar" x="362.1" y="167.6" width="15.9" height="22.4"/>
+<text class="small" transform="translate(373.0 163.6) rotate(-90)">context-trunca</text>
+<rect class="bar" x="384.7" y="172.6" width="15.9" height="17.4"/>
+<text class="small" transform="translate(395.7 168.6) rotate(-90)">turn-budget</text>
+<text class="small" x="415.3" y="206.0" text-anchor="middle">11-27</text>
+<rect class="bar" x="407.4" y="168.4" width="15.9" height="21.6"/>
+<text class="small" transform="translate(418.3 164.4) rotate(-90)">self-verify</text>
+<rect class="bar" x="430.1" y="165.4" width="15.9" height="24.6"/>
+<text class="small" transform="translate(441.0 161.4) rotate(-90)">effort-sweep</text>
+<rect class="bar" x="452.7" y="170.6" width="15.9" height="19.4"/>
+<text class="small" transform="translate(463.7 166.6) rotate(-90)">aa-test</text>
+<text class="small" x="483.3" y="206.0" text-anchor="middle">11-30</text>
+<rect class="bar" x="475.4" y="85.4" width="15.9" height="104.6"/>
+<text class="small" transform="translate(486.3 81.4) rotate(-90)">model-comparis</text>
+<rect class="bar" x="498.1" y="169.9" width="15.9" height="20.1"/>
+<text class="small" transform="translate(509.0 165.9) rotate(-90)">tool-design</text>
+<rect class="bar" x="520.7" y="167.5" width="15.9" height="22.5"/>
+<text class="small" transform="translate(531.7 163.5) rotate(-90)">context-trunca</text>
+<text class="small" x="551.3" y="206.0" text-anchor="middle">12-03</text>
+<rect class="bar" x="543.4" y="172.4" width="15.9" height="17.6"/>
+<text class="small" transform="translate(554.3 168.4) rotate(-90)">turn-budget</text>
+<rect class="bar" x="566.1" y="168.1" width="15.9" height="21.9"/>
+<text class="small" transform="translate(577.0 164.1) rotate(-90)">self-verify</text>
+<rect class="bar" x="588.7" y="165.9" width="15.9" height="24.1"/>
+<text class="small" transform="translate(599.7 161.9) rotate(-90)">effort-sweep</text>
+<text class="small" x="619.3" y="206.0" text-anchor="middle">12-06</text>
+<rect class="bar" x="611.4" y="171.4" width="15.9" height="18.6"/>
+<text class="small" transform="translate(622.3 167.4) rotate(-90)">aa-test</text>
+<rect class="bar" x="634.1" y="85.7" width="15.9" height="104.3"/>
+<text class="small" transform="translate(645.0 81.7) rotate(-90)">model-comparis</text>
+<rect class="bar" x="656.7" y="167.6" width="15.9" height="22.4"/>
+<text class="small" transform="translate(667.7 163.6) rotate(-90)">tool-design</text>
+<text class="small" x="687.3" y="206.0" text-anchor="middle">12-09</text>
+<rect class="bar" x="679.4" y="167.2" width="15.9" height="22.8"/>
+<text class="small" transform="translate(690.3 163.2) rotate(-90)">context-trunca</text>
+<rect class="bar" x="702.1" y="172.6" width="15.9" height="17.4"/>
+<text class="small" transform="translate(713.0 168.6) rotate(-90)">turn-budget</text>
+<text class="small" x="732.7" y="206.0" text-anchor="middle">12-11</text>
+<rect class="bar" x="724.7" y="167.6" width="15.9" height="22.4"/>
+<text class="small" transform="translate(735.7 163.6) rotate(-90)">self-verify</text>
 </svg>

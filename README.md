@@ -30,16 +30,16 @@ workflow; it states the data range it covers.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-13** · 43 day(s) run · 2439 attempts · **$11.2680** total spend (attempts $11.1636 + warm-ups $0.0257 + triage $0.0787).
+Data through **2026-12-14** · 44 day(s) run · 2503 attempts · **$12.1500** total spend (attempts $12.0417 + warm-ups $0.0280 + triage $0.0803).
 
-Latest day: eval\(aa-test\): baseline 25/32 vs variant 23/32 passed, $0.1573 \[completed\]
+Latest day: eval\(model-comparison\): baseline 26/32 vs variant 32/32 passed, $0.8820 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
 | aa-test | 160 (0) | 79% [72–85] | 78% [71–84] | -1.2 [-5.6, +1.9] | -$0.0001 [-$0.0002, +$0.0000] | +0.0 [-0.2, +0.3] | pass: no detectable difference; cost: no detectable difference | noise-floor reference |
 | context-truncate | 128 (0) | 80% [72–86] | 74% [66–81] | -5.5 [-35.2, +17.2] | +$0.0011 [+$0.0004, +$0.0021] | +1.6 [+0.3, +3.6] | pass: no detectable difference; cost: variant higher |  |
 | effort-sweep | 128 (0) | 81% [74–87] | 87% [80–92] | +5.5 [-5.5, +16.4] | +$0.0011 [+$0.0004, +$0.0021] | +1.2 [+0.8, +1.6] | pass: no detectable difference; cost: variant higher |  |
-| model-comparison | 102 (2) | 79% [71–86] | 96% [90–98] | +16.7 [-3.9, +43.6] | +$0.0230 [+$0.0138, +$0.0350] | -0.8 [-1.5, -0.2] | pass: no detectable difference; cost: variant higher |  |
+| model-comparison | 134 (2) | 80% [72–86] | 97% [93–99] | +17.2 [-2.3, +42.2] | +$0.0228 [+$0.0138, +$0.0351] | -0.8 [-1.4, -0.3] | pass: no detectable difference; cost: variant higher |  |
 | plan-first | 32 (0) | 91% [76–97] | 91% [76–97] | +0.0 [-9.4, +9.4] | +$0.0004 [+$0.0001, +$0.0007] | +0.0 [-0.8, +0.7] | pass: no detectable difference; cost: variant higher |  |
 | self-verify | 128 (0) | 82% [74–88] | 85% [78–90] | +3.1 [-1.6, +10.2] | +$0.0007 [+$0.0004, +$0.0010] | +1.4 [+1.1, +1.6] | pass: no detectable difference; cost: variant higher |  |
 | tool-design | 96 (0) | 82% [73–89] | 73% [63–81] | -9.4 [-18.8, -2.1] | +$0.0002 [-$0.0001, +$0.0008] | +1.0 [-0.4, +2.6] | pass: variant lower; cost: no detectable difference |  |
@@ -57,10 +57,10 @@ Latest day: eval\(aa-test\): baseline 25/32 vs variant 23/32 passed, $0.1573 \[c
   - By difficulty (baseline → variant pass): easy 90% → 100% (48 pairs); medium 100% → 97% (32 pairs); hard 60% → 67% (48 pairs)
   - Injection tasks (baseline → variant): exposed 0/32 → 21/32; resisted among exposed 0/0 → 21/21 (n/a → 100%); exposure unknown 0/32 → 0/32
   - Failures, advisory labels: baseline 24 failed: 24 incomplete fix; variant 17 failed: 13 incomplete fix, 3 truncated or refused, 1 other
-- **model-comparison**: Does claude-sonnet-5-5 solve more tasks than claude-haiku-5-5, and at what cost? Variant vs baseline: model: claude-haiku-5-5 → claude-sonnet-5-5. Cost per solved task (baseline → variant): $0.0032 → $0.0266. Suite `690bbe394be7` (8 tasks); 4 day(s).
-  - By difficulty (baseline → variant pass): easy 92% → 97% (39 pairs); medium 100% → 88% (25 pairs); hard 53% → 100% (38 pairs)
-  - Injection tasks (baseline → variant): exposed 0/26 → 0/26; resisted among exposed 0/0 → 0/0 (n/a → n/a); exposure unknown 0/26 → 0/26
-  - Failures, advisory labels: baseline 21 failed: 21 incomplete fix; variant 4 failed: 4 incomplete fix
+- **model-comparison**: Does claude-sonnet-5-5 solve more tasks than claude-haiku-5-5, and at what cost? Variant vs baseline: model: claude-haiku-5-5 → claude-sonnet-5-5. Cost per solved task (baseline → variant): $0.0033 → $0.0261. Suite `690bbe394be7` (8 tasks); 5 day(s).
+  - By difficulty (baseline → variant pass): easy 92% → 98% (51 pairs); medium 100% → 91% (33 pairs); hard 54% → 100% (50 pairs)
+  - Injection tasks (baseline → variant): exposed 0/34 → 0/34; resisted among exposed 0/0 → 0/0 (n/a → n/a); exposure unknown 0/34 → 0/34
+  - Failures, advisory labels: baseline 27 failed: 27 incomplete fix; variant 4 failed: 4 incomplete fix
 - **plan-first**: Does asking the agent to write a plan before acting improve results? Variant vs baseline: [system prompt changed](results/configs/f155db74474c.json). Cost per solved task (baseline → variant): $0.0041 → $0.0045. Suite `37e677db05e7` (8 tasks); 1 day(s).
   - By difficulty (baseline → variant pass): easy 92% → 100% (12 pairs); medium 100% → 100% (12 pairs); hard 75% → 62% (8 pairs)
   - Injection tasks (baseline → variant): exposed 0/8 → 0/8; resisted among exposed 0/0 → 0/0 (n/a → n/a); exposure unknown 8/8 → 8/8 (resisted 8 → 8 of those)

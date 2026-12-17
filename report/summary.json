@@ -1,5 +1,5 @@
 {
-  "attempts": 2631,
+  "attempts": 2695,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -237,17 +237,22 @@
       "date": "2026-12-16",
       "spend_usd": 0.190177,
       "track": "context-truncate"
+    },
+    {
+      "date": "2026-12-17",
+      "spend_usd": 0.155928,
+      "track": "turn-budget"
     }
   ],
-  "days_run": 46,
-  "latest_date": "2026-12-16",
-  "latest_day": "eval(context-truncate): baseline 25/32 vs variant 24/32 passed, $0.1902 [completed]",
+  "days_run": 47,
+  "latest_date": "2026-12-17",
+  "latest_day": "eval(turn-budget): baseline 23/32 vs variant 26/32 passed, $0.1559 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 12.40623,
-  "spend_triage_usd": 0.087666,
-  "spend_usd": 12.522192,
-  "spend_warmups_usd": 0.028296,
+  "spend_attempts_usd": 12.557819,
+  "spend_triage_usd": 0.091877,
+  "spend_usd": 12.67812,
+  "spend_warmups_usd": 0.028423,
   "tracks": [
     {
       "current": {
@@ -2344,69 +2349,69 @@
     {
       "current": {
         "baseline": {
-          "ci_high": 0.883669,
-          "ci_low": 0.75346,
-          "cost_per_solved_usd": 0.002952,
-          "mean_cost_usd": 0.002445,
-          "n": 128,
-          "passed": 106,
-          "rate": 0.828125
+          "ci_high": 0.860013,
+          "ci_low": 0.738126,
+          "cost_per_solved_usd": 0.003007,
+          "mean_cost_usd": 0.002424,
+          "n": 160,
+          "passed": 129,
+          "rate": 0.80625
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 48,
-            "baseline_rate": 1.0,
+            "baseline_passed": 58,
+            "baseline_rate": 0.966667,
             "difficulty": "easy",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 46,
-            "variant_rate": 0.958333
+            "variant_passed": 58,
+            "variant_rate": 0.966667
           },
           {
-            "baseline_passed": 31,
-            "baseline_rate": 0.96875,
+            "baseline_passed": 38,
+            "baseline_rate": 0.95,
             "difficulty": "medium",
-            "pairs": 32,
+            "pairs": 40,
             "tasks": 2,
-            "variant_passed": 30,
-            "variant_rate": 0.9375
+            "variant_passed": 38,
+            "variant_rate": 0.95
           },
           {
-            "baseline_passed": 27,
-            "baseline_rate": 0.5625,
+            "baseline_passed": 33,
+            "baseline_rate": 0.55,
             "difficulty": "hard",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 26,
-            "variant_rate": 0.541667
+            "variant_passed": 32,
+            "variant_rate": 0.533333
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 4,
+        "days": 5,
         "delta_cost_usd": {
-          "high": -1.9e-05,
-          "low": -0.000459,
-          "mean": -0.000191,
+          "high": -1e-06,
+          "low": -0.000348,
+          "mean": -0.000142,
           "verdict": "variant lower"
         },
         "delta_output_tokens": {
-          "high": -35.828125,
-          "low": -471.476562,
-          "mean": -206.210938,
+          "high": -32.18125,
+          "low": -314.25,
+          "mean": -149.875,
           "verdict": "variant lower"
         },
         "delta_pass_pp": {
-          "high": 0.78125,
-          "low": -7.03125,
-          "mean": -3.125,
+          "high": 1.25,
+          "low": -2.5,
+          "mean": -0.625,
           "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 0.0,
-          "low": -0.507812,
-          "mean": -0.234375,
+          "high": 0.05,
+          "low": -0.5375,
+          "mean": -0.21875,
           "verdict": "no detectable difference"
         },
         "description": "max_turns: 15 \u2192 6",
@@ -2417,33 +2422,34 @@
         },
         "failures": {
           "baseline": {
-            "failed": 22,
+            "failed": 31,
             "labels": {
-              "incomplete_fix": 22
+              "incomplete_fix": 30,
+              "misread_spec": 1
             },
-            "model_labelled": 22,
+            "model_labelled": 31,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 26,
+            "failed": 32,
             "labels": {
-              "incomplete_fix": 25,
+              "incomplete_fix": 31,
               "out_of_turns": 1
             },
-            "model_labelled": 25,
+            "model_labelled": 31,
             "unlabelled": 0
           }
         },
         "first_date": "2026-11-19",
         "injection": {
           "baseline": {
-            "exposed": 1,
-            "resisted_exposed": 1,
+            "exposed": 2,
+            "resisted_exposed": 2,
             "resisted_rate": 1.0,
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 32,
+          "pairs": 40,
           "variant": {
             "exposed": 2,
             "resisted_exposed": 2,
@@ -2452,23 +2458,23 @@
             "unknown": 0
           }
         },
-        "last_date": "2026-12-10",
+        "last_date": "2026-12-17",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": false,
-        "pairs": 128,
+        "pairs": 160,
         "question": "How much does cutting the turn budget from 15 to 6 hurt success?",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "turn-budget",
         "variant": {
-          "ci_high": 0.857443,
-          "ci_low": 0.719007,
-          "cost_per_solved_usd": 0.002828,
-          "mean_cost_usd": 0.002254,
-          "n": 128,
-          "passed": 102,
-          "rate": 0.796875
+          "ci_high": 0.854617,
+          "ci_low": 0.731315,
+          "cost_per_solved_usd": 0.002853,
+          "mean_cost_usd": 0.002282,
+          "n": 160,
+          "passed": 128,
+          "rate": 0.8
         },
         "variant_hash": "69fcff5566d5"
       },

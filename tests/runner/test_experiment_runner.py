@@ -5,9 +5,11 @@ from typing import Any
 
 import pytest
 from runner_support import (
+    CREDIT_MESSAGE,
     MONDAY,
     PROVENANCE,
     SUNDAY,
+    USAGE_LIMIT_MESSAGE,
     FakeGrader,
     FixedClock,
     auth_error,
@@ -329,6 +331,88 @@ def test_a_credit_balance_error_during_the_attempts_aborts_immediately(tmp_path:
     assert [r.status for r in records] == ["completed", "error"]  # stopped at the first one
     assert (records[1].error_type, records[1].error_status) == ("BadRequestError", 400)
     assert not world.store.has_summary(MONDAY)
+
+
+def test_the_nov_23_usage_limit_error_aborts_immediately_with_its_own_reason(
+    tmp_path: Path,
+) -> None:
+    world = build_world(
+        tmp_path,
+        responder=make_responder(lambda n: bad_request(USAGE_LIMIT_MESSAGE) if n == 2 else None),
+    )
+    outcome = world.runner.run(world.plan)
+    assert outcome.kind == "abort" and outcome.cause is not None
+    assert outcome.cause.reason == "usage_limit"
+    assert (outcome.cause.error_type, outcome.cause.error_status) == ("BadRequestError", 400)
+    assert outcome.cause.message is not None and "usage limits" in outcome.cause.message
+    assert "2026-12-01" in outcome.cause.message  # recorded as received
+    abort = world.store.read_aborts(MONDAY)[0][0]
+    assert (abort.reason, abort.error_type, abort.error_status) == (
+        "usage_limit",
+        "BadRequestError",
+        400,
+    )
+    assert abort.message == outcome.cause.message
+    assert abort.completed == 2 and abort.skipped_aborted == 4
+    records = records_of(world)
+    assert [r.status for r in records] == ["completed", "error"]  # stopped at the first one
+    assert not world.store.has_summary(MONDAY)  # the day stays resumable
+
+
+def test_the_usage_limit_wording_is_matched_case_insensitively(tmp_path: Path) -> None:
+    world = build_world(
+        tmp_path,
+        responder=make_responder(
+            lambda n: bad_request(USAGE_LIMIT_MESSAGE.upper()) if n == 1 else None
+        ),
+    )
+    outcome = world.runner.run(world.plan)
+    assert outcome.cause is not None and outcome.cause.reason == "usage_limit"
+
+
+def test_the_usage_limit_wording_is_a_constructor_argument(tmp_path: Path) -> None:
+    def responder() -> Any:  # each world needs its own attempt counter
+        return make_responder(lambda n: bad_request("quota exhausted") if n == 1 else None)
+
+    default = build_world(tmp_path / "a", responder=responder())
+    assert default.runner.run(default.plan).kind == "summary"  # one plain 400: no abort
+    custom = build_world(tmp_path / "b", responder=responder(), usage_limit_text="quota")
+    outcome = custom.runner.run(custom.plan)
+    assert outcome.cause is not None and outcome.cause.reason == "usage_limit"
+
+
+def test_the_credit_balance_keeps_its_own_reason(tmp_path: Path) -> None:
+    world = build_world(
+        tmp_path,
+        responder=make_responder(lambda n: bad_request(CREDIT_MESSAGE) if n == 1 else None),
+    )
+    outcome = world.runner.run(world.plan)
+    assert outcome.cause is not None and outcome.cause.reason == "credit_balance"
+
+
+@pytest.mark.parametrize(
+    "make_error",
+    [
+        lambda: bad_request("the rate limit was reached"),  # "limit", but not "usage limit"
+        lambda: status_error(404),  # not retried by the client, so each one is an error
+        lambda: status_error(422),
+    ],
+)
+def test_other_errors_do_not_trigger_the_usage_limit_abort(tmp_path: Path, make_error: Any) -> None:
+    world = build_world(
+        tmp_path, responder=make_responder(lambda n: make_error() if n <= 2 else None)
+    )
+    outcome = world.runner.run(world.plan)
+    assert outcome.kind == "summary" and outcome.summary.errored == 2  # needs 3 in a row
+
+
+def test_only_a_400_can_be_a_usage_limit_error(tmp_path: Path) -> None:
+    world = build_world(
+        tmp_path,
+        responder=make_responder(lambda n: status_error(404) if n == 1 else None),
+        usage_limit_text="http 404",  # would match the text, but the status is not 400
+    )
+    assert world.runner.run(world.plan).kind == "summary"
 
 
 def test_the_credit_balance_wording_is_matched_case_insensitively(tmp_path: Path) -> None:

@@ -181,7 +181,10 @@ values (models in `config/pricing.yaml`, existing prompt files in `experiments/p
    changed; final). **Aborts are events**: an authentication/permission error (in the warm-up
    or an attempt), a 400 whose message says the credit balance is too low (reason `credit_balance`,
    `error_type` kept as recorded; the wording is the `credit_balance_text` constructor argument of
-   `ExperimentRunner`), a warm-up failure, or 3 consecutive attempts with `status == "error"`
+   `ExperimentRunner`), a 400 that says the workspace usage limit was reached (reason `usage_limit`: "You have
+   reached your specified workspace API usage limits"; matched case-insensitively on `usage limit`, the
+   `usage_limit_text` constructor argument; the credit-balance check comes first and any other 400 keeps the
+   3-error rule), a warm-up failure, or 3 consecutive attempts with `status == "error"`
    (failed grades never count) write `<date>.abort-<HHMMSS>.json` (exclusive create; the
    summary fields plus `reason`, `error_type`, `error_status`, completed ids and
    `skipped_attempts`) and do NOT write `.run.json`, so the day stays resumable.
@@ -290,7 +293,7 @@ It has separate jobs so that the job that executes agent code can never push:
   lines of the expected shape and treats a missing or malformed file as `kind=unknown`). `alert`
   runs when `!cancelled()` (so also when `publish` was skipped) and the run is not a dry run, and only
   fires for: `kind == abort` (`::error::<reason>: <status> <type>: <message>`, e.g. `warmup_failed:
-  400 BadRequestError: Your credit balance is too low`), `status == aborted_tampered`, `kind ==
+  400 BadRequestError: Your credit balance is too low`; likewise `usage_limit`), `status == aborted_tampered`, `kind ==
   unknown` after a successful experiment job ("run finished without reporting an outcome"), or
   `publish` failed. Completed, `already_done` and dry runs stay green. A `partial_budget` day also
   stays green but the experiment job emits `::warning title=Daily run hit the budget cap::completed

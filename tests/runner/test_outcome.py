@@ -5,6 +5,7 @@ import pytest
 from runner_support import (
     CREDIT_MESSAGE,
     MONDAY,
+    USAGE_LIMIT_MESSAGE,
     FakeGrader,
     bad_request,
     build_cli,
@@ -83,6 +84,21 @@ def test_a_credit_balance_error_in_the_attempts_has_its_own_status(tmp_path: Pat
 
     report = run_with(tmp_path, responder=responder)
     assert (report["kind"], report["status"]) == ("abort", "credit_balance")
+    assert report["completed"] == "2"
+
+
+def test_a_usage_limit_error_in_the_attempts_has_its_own_status(tmp_path: Path) -> None:
+    state = {"n": 0}
+
+    def responder(request: dict) -> object:  # type: ignore[type-arg]
+        if is_warmup(request):
+            return default_responder(request)
+        state["n"] += 1
+        return bad_request(USAGE_LIMIT_MESSAGE) if state["n"] == 2 else default_responder(request)
+
+    report = run_with(tmp_path, responder=responder)
+    assert (report["kind"], report["status"]) == ("abort", "usage_limit")
+    assert report["detail"].startswith("400 BadRequestError: ")
     assert report["completed"] == "2"
 
 
@@ -174,6 +190,7 @@ def test_the_detail_is_capped_and_the_cap_is_a_parameter(tmp_path: Path) -> None
     [
         (RunReport("abort", "warmup_failed"), True),
         (RunReport("abort", "credit_balance"), True),
+        (RunReport("abort", "usage_limit"), True),
         (RunReport("summary", "aborted_tampered"), True),
         (RunReport("summary", "completed"), False),
         (RunReport("summary", "partial_budget"), False),

@@ -83,8 +83,9 @@ class ExperimentRunner:
     """Orchestrates a RunPlan: warm up, run attempts, record each one immediately.
 
     A crash mid-run keeps everything already recorded. Aborts (warm-up failure, an
-    authentication error, repeated errors) are events: they write an abort file and the
-    day stays resumable. Tampering and budget exhaustion are terminal.
+    authentication error, an exhausted credit balance or workspace usage limit, repeated
+    errors) are events: they write an abort file and the day stays resumable. Tampering and
+    budget exhaustion are terminal.
     """
 
     def __init__(
@@ -104,6 +105,7 @@ class ExperimentRunner:
         baselines: BaselineProbe | None = None,
         max_consecutive_errors: int = 3,
         credit_balance_text: str = "credit balance is too low",
+        usage_limit_text: str = "usage limit",
     ) -> None:
         self._agents = agents
         self._suite = suite
@@ -120,6 +122,7 @@ class ExperimentRunner:
         self._baselines = baselines
         self._max_consecutive_errors = max_consecutive_errors
         self._credit_balance_text = credit_balance_text.lower()
+        self._usage_limit_text = usage_limit_text.lower()
 
     def run(self, plan: RunPlan) -> RunOutcome:
         """Run every attempt of the plan that is not already recorded for its date."""
@@ -252,6 +255,8 @@ class ExperimentRunner:
             return "auth_error"
         if record.error_status == 400 and self._credit_balance_text in (record.error or "").lower():
             return "credit_balance"
+        if record.error_status == 400 and self._usage_limit_text in (record.error or "").lower():
+            return "usage_limit"
         return None
 
     def _reservation(self, plan: RunPlan, remaining: list[PlannedAttempt], index: int) -> float:

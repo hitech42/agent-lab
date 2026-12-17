@@ -146,6 +146,16 @@ CREDIT_MESSAGE = (
 )
 
 
+# The exact message of the 2026-11-23 abort (results/runs/2026-11-23.abort-003315.json), as the SDK
+# formats it after "BadRequestError: ".
+USAGE_LIMIT_MESSAGE = (
+    "Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', "
+    "'message': 'You have reached your specified workspace API usage limits. "
+    "You will regain access on 2026-12-01 at 00:00 UTC.'}, "
+    "'request_id': 'req_011ChJvHeM47Cvy9uesNJFMH'}"
+)
+
+
 def bad_request(message: str = CREDIT_MESSAGE) -> anthropic.BadRequestError:
     response = httpx2.Response(400, request=httpx2.Request("POST", "https://example.invalid"))
     return anthropic.BadRequestError(message, response=response, body=None)
@@ -273,6 +283,7 @@ def build_world(
     clock: Any = None,
     max_consecutive_errors: int = 3,
     credit_balance_text: str | None = None,
+    usage_limit_text: str | None = None,
     redactor: Redactor | None = None,
     results_dir: Path | None = None,
     store: ResultsStore | None = None,
@@ -292,6 +303,8 @@ def build_world(
     integrity = EnvironmentIntegrity([site_dir])
     store = store or ResultsStore(results_dir or tmp_path / "results")
     extra = {} if credit_balance_text is None else {"credit_balance_text": credit_balance_text}
+    if usage_limit_text is not None:
+        extra["usage_limit_text"] = usage_limit_text
     runner = ExperimentRunner(
         agents=agents,
         suite=suite(tasks_dir),

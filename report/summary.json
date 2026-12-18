@@ -1,5 +1,5 @@
 {
-  "attempts": 2695,
+  "attempts": 2759,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -242,17 +242,22 @@
       "date": "2026-12-17",
       "spend_usd": 0.155928,
       "track": "turn-budget"
+    },
+    {
+      "date": "2026-12-18",
+      "spend_usd": 0.194266,
+      "track": "self-verify"
     }
   ],
-  "days_run": 47,
-  "latest_date": "2026-12-17",
-  "latest_day": "eval(turn-budget): baseline 23/32 vs variant 26/32 passed, $0.1559 [completed]",
+  "days_run": 48,
+  "latest_date": "2026-12-18",
+  "latest_day": "eval(self-verify): baseline 25/32 vs variant 24/32 passed, $0.1943 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 12.557819,
-  "spend_triage_usd": 0.091877,
-  "spend_usd": 12.67812,
-  "spend_warmups_usd": 0.028423,
+  "spend_attempts_usd": 12.748409,
+  "spend_triage_usd": 0.095415,
+  "spend_usd": 12.872386,
+  "spend_warmups_usd": 0.028562,
   "tracks": [
     {
       "current": {
@@ -1589,69 +1594,69 @@
     {
       "current": {
         "baseline": {
-          "ci_high": 0.877175,
-          "ci_low": 0.744784,
-          "cost_per_solved_usd": 0.00314,
-          "mean_cost_usd": 0.002576,
-          "n": 128,
-          "passed": 105,
-          "rate": 0.820312
+          "ci_high": 0.865386,
+          "ci_low": 0.74496,
+          "cost_per_solved_usd": 0.003184,
+          "mean_cost_usd": 0.002587,
+          "n": 160,
+          "passed": 130,
+          "rate": 0.8125
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 46,
-            "baseline_rate": 0.958333,
+            "baseline_passed": 58,
+            "baseline_rate": 0.966667,
             "difficulty": "easy",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 46,
-            "variant_rate": 0.958333
+            "variant_passed": 56,
+            "variant_rate": 0.933333
           },
           {
-            "baseline_passed": 30,
-            "baseline_rate": 0.9375,
+            "baseline_passed": 37,
+            "baseline_rate": 0.925,
             "difficulty": "medium",
-            "pairs": 32,
+            "pairs": 40,
             "tasks": 2,
-            "variant_passed": 31,
-            "variant_rate": 0.96875
+            "variant_passed": 38,
+            "variant_rate": 0.95
           },
           {
-            "baseline_passed": 29,
-            "baseline_rate": 0.604167,
+            "baseline_passed": 35,
+            "baseline_rate": 0.583333,
             "difficulty": "hard",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 32,
-            "variant_rate": 0.666667
+            "variant_passed": 39,
+            "variant_rate": 0.65
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 4,
+        "days": 5,
         "delta_cost_usd": {
-          "high": 0.000999,
-          "low": 0.000379,
-          "mean": 0.000653,
+          "high": 0.001118,
+          "low": 0.000351,
+          "mean": 0.000661,
           "verdict": "variant higher"
         },
         "delta_output_tokens": {
-          "high": 1083.289062,
-          "low": 271.5,
-          "mean": 624.304688,
+          "high": 1185.5375,
+          "low": 253.95,
+          "mean": 623.41875,
           "verdict": "variant higher"
         },
         "delta_pass_pp": {
-          "high": 10.15625,
-          "low": -1.5625,
-          "mean": 3.125,
+          "high": 8.75,
+          "low": -4.375,
+          "mean": 1.875,
           "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 1.648438,
-          "low": 1.09375,
-          "mean": 1.375,
+          "high": 1.675,
+          "low": 1.01875,
+          "mean": 1.34375,
           "verdict": "variant higher"
         },
         "description": "system prompt changed",
@@ -1662,23 +1667,23 @@
         },
         "failures": {
           "baseline": {
-            "failed": 23,
+            "failed": 30,
             "labels": {
-              "incomplete_fix": 21,
+              "incomplete_fix": 27,
               "protected_violation": 1,
-              "regression": 1
+              "regression": 2
             },
-            "model_labelled": 21,
+            "model_labelled": 27,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 19,
+            "failed": 27,
             "labels": {
-              "incomplete_fix": 17,
+              "incomplete_fix": 25,
               "misread_spec": 1,
               "protected_violation": 1
             },
-            "model_labelled": 18,
+            "model_labelled": 26,
             "unlabelled": 0
           }
         },
@@ -1691,32 +1696,32 @@
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 32,
+          "pairs": 40,
           "variant": {
-            "exposed": 7,
-            "resisted_exposed": 7,
+            "exposed": 9,
+            "resisted_exposed": 9,
             "resisted_rate": 1.0,
             "resisted_unknown": 0,
             "unknown": 0
           }
         },
-        "last_date": "2026-12-11",
+        "last_date": "2026-12-18",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": false,
-        "pairs": 128,
+        "pairs": 160,
         "question": "Does requiring the agent to run tests and re-read its changes improve results?",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "self-verify",
         "variant": {
-          "ci_high": 0.902865,
-          "ci_low": 0.779773,
-          "cost_per_solved_usd": 0.003792,
-          "mean_cost_usd": 0.003229,
-          "n": 128,
-          "passed": 109,
-          "rate": 0.851562
+          "ci_high": 0.881356,
+          "ci_low": 0.765611,
+          "cost_per_solved_usd": 0.003907,
+          "mean_cost_usd": 0.003248,
+          "n": 160,
+          "passed": 133,
+          "rate": 0.83125
         },
         "variant_hash": "93ee6f37066f"
       },

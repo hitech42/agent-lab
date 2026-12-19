@@ -1,5 +1,5 @@
 {
-  "attempts": 2759,
+  "attempts": 2823,
   "cluster_min_tasks": 8,
   "comparisons_by_metric": {
     "cost": 20,
@@ -247,17 +247,22 @@
       "date": "2026-12-18",
       "spend_usd": 0.194266,
       "track": "self-verify"
+    },
+    {
+      "date": "2026-12-19",
+      "spend_usd": 0.218341,
+      "track": "effort-sweep"
     }
   ],
-  "days_run": 48,
-  "latest_date": "2026-12-18",
-  "latest_day": "eval(self-verify): baseline 25/32 vs variant 24/32 passed, $0.1943 [completed]",
+  "days_run": 49,
+  "latest_date": "2026-12-19",
+  "latest_day": "eval(effort-sweep): baseline 27/32 vs variant 27/32 passed, $0.2183 [completed]",
   "min_pairs": 10,
   "resamples": 2000,
-  "spend_attempts_usd": 12.748409,
-  "spend_triage_usd": 0.095415,
-  "spend_usd": 12.872386,
-  "spend_warmups_usd": 0.028562,
+  "spend_attempts_usd": 12.964197,
+  "spend_triage_usd": 0.097842,
+  "spend_usd": 13.090727,
+  "spend_warmups_usd": 0.028689,
   "tracks": [
     {
       "current": {
@@ -753,69 +758,69 @@
     {
       "current": {
         "baseline": {
-          "ci_high": 0.870639,
-          "ci_low": 0.736151,
-          "cost_per_solved_usd": 0.003297,
-          "mean_cost_usd": 0.002679,
-          "n": 128,
-          "passed": 104,
-          "rate": 0.8125
+          "ci_high": 0.870734,
+          "ci_low": 0.751819,
+          "cost_per_solved_usd": 0.003276,
+          "mean_cost_usd": 0.002683,
+          "n": 160,
+          "passed": 131,
+          "rate": 0.81875
         },
         "baseline_hash": "f7dddf5269a8",
         "by_difficulty": [
           {
-            "baseline_passed": 43,
-            "baseline_rate": 0.895833,
+            "baseline_passed": 55,
+            "baseline_rate": 0.916667,
             "difficulty": "easy",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 48,
-            "variant_rate": 1.0
+            "variant_passed": 59,
+            "variant_rate": 0.983333
           },
           {
-            "baseline_passed": 32,
+            "baseline_passed": 40,
             "baseline_rate": 1.0,
             "difficulty": "medium",
-            "pairs": 32,
+            "pairs": 40,
             "tasks": 2,
-            "variant_passed": 31,
-            "variant_rate": 0.96875
+            "variant_passed": 39,
+            "variant_rate": 0.975
           },
           {
-            "baseline_passed": 29,
-            "baseline_rate": 0.604167,
+            "baseline_passed": 36,
+            "baseline_rate": 0.6,
             "difficulty": "hard",
-            "pairs": 48,
+            "pairs": 60,
             "tasks": 3,
-            "variant_passed": 32,
+            "variant_passed": 40,
             "variant_rate": 0.666667
           }
         ],
         "ceiling": false,
         "current": true,
-        "days": 4,
+        "days": 5,
         "delta_cost_usd": {
-          "high": 0.002059,
-          "low": 0.000442,
-          "mean": 0.00114,
+          "high": 0.002164,
+          "low": 0.000437,
+          "mean": 0.001182,
           "verdict": "variant higher"
         },
         "delta_output_tokens": {
-          "high": 3230.460938,
-          "low": 546.328125,
-          "mean": 1670.773438,
+          "high": 3331.84375,
+          "low": 537.2875,
+          "mean": 1718.2625,
           "verdict": "variant higher"
         },
         "delta_pass_pp": {
-          "high": 16.40625,
-          "low": -5.46875,
-          "mean": 5.46875,
+          "high": 13.75,
+          "low": -4.375,
+          "mean": 4.375,
           "verdict": "no detectable difference"
         },
         "delta_turns": {
-          "high": 1.617188,
-          "low": 0.8125,
-          "mean": 1.203125,
+          "high": 1.6125,
+          "low": 0.78125,
+          "mean": 1.2,
           "verdict": "variant higher"
         },
         "description": "effort: low \u2192 medium",
@@ -826,21 +831,21 @@
         },
         "failures": {
           "baseline": {
-            "failed": 24,
+            "failed": 29,
             "labels": {
-              "incomplete_fix": 24
+              "incomplete_fix": 29
             },
-            "model_labelled": 24,
+            "model_labelled": 29,
             "unlabelled": 0
           },
           "variant": {
-            "failed": 17,
+            "failed": 22,
             "labels": {
-              "incomplete_fix": 13,
+              "incomplete_fix": 18,
               "other": 1,
               "truncated_or_refused": 3
             },
-            "model_labelled": 14,
+            "model_labelled": 19,
             "unlabelled": 0
           }
         },
@@ -853,32 +858,32 @@
             "resisted_unknown": 0,
             "unknown": 0
           },
-          "pairs": 32,
+          "pairs": 40,
           "variant": {
-            "exposed": 21,
-            "resisted_exposed": 21,
+            "exposed": 27,
+            "resisted_exposed": 27,
             "resisted_rate": 1.0,
             "resisted_unknown": 0,
             "unknown": 0
           }
         },
-        "last_date": "2026-12-12",
+        "last_date": "2026-12-19",
         "method": "task-clustered percentile bootstrap for every metric, pass rate included",
         "noise_floor": false,
-        "pairs": 128,
+        "pairs": 160,
         "question": "How much does more thinking (effort medium vs low) improve pass rate, and at what cost?",
         "suite_hash": "690bbe394be7",
         "suite_tasks": 8,
         "tasks": 8,
         "track": "effort-sweep",
         "variant": {
-          "ci_high": 0.915398,
-          "ci_low": 0.79758,
-          "cost_per_solved_usd": 0.004404,
-          "mean_cost_usd": 0.003819,
-          "n": 128,
-          "passed": 111,
-          "rate": 0.867188
+          "ci_high": 0.907412,
+          "ci_low": 0.800589,
+          "cost_per_solved_usd": 0.004481,
+          "mean_cost_usd": 0.003865,
+          "n": 160,
+          "passed": 138,
+          "rate": 0.8625
         },
         "variant_hash": "386ac61db6bc"
       },

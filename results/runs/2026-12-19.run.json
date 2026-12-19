@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19-effort-sweep",
+  "date": "2026-12-19",
+  "track": "effort-sweep",
+  "status": "completed",
+  "started": "2026-12-19T17:39:32+00:00",
+  "finished": "2026-12-19T18:02:23+00:00",
+  "planned": 64,
+  "completed": 64,
+  "errored": 0,
+  "skipped_budget": 0,
+  "skipped_aborted": 0,
+  "skipped_attempts": [],
+  "abort_count": 0,
+  "corrupt_lines": 0,
+  "warmup_cost_usd": 0.00012703,
+  "total_cost_usd": 0.218341135,
+  "estimate_usd": 0.2040169116472429,
+  "triage_calls": 10,
+  "triage_cost_usd": 0.0024265000000000003
+}

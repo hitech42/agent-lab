@@ -159,13 +159,13 @@ conventions are in `CLAUDE.md`.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-19** · 49 day(s) run · 2823 attempts · **$13.0907** total spend (attempts $12.9642 + warm-ups $0.0287 + triage $0.0978).
+Data through **2026-12-20** · 50 day(s) run · 2887 attempts · **$13.2528** total spend (attempts $13.1227 + warm-ups $0.0288 + triage $0.1013).
 
-Latest day: eval\(effort-sweep\): baseline 27/32 vs variant 27/32 passed, $0.2183 \[completed\]
+Latest day: eval\(aa-test\): baseline 23/32 vs variant 28/32 passed, $0.1621 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
-| aa-test | 160 (0) | 79% [72–85] | 78% [71–84] | -1.2 [-5.6, +1.9] | -$0.0001 [-$0.0002, +$0.0000] | +0.0 [-0.2, +0.3] | pass: no detectable difference; cost: no detectable difference | noise-floor reference |
+| aa-test | 192 (0) | 78% [72–83] | 80% [73–85] | +1.6 [-2.1, +4.7] | +$0.0000 [-$0.0001, +$0.0000] | +0.0 [-0.1, +0.3] | pass: no detectable difference; cost: no detectable difference | noise-floor reference |
 | context-truncate | 160 (0) | 79% [72–85] | 74% [67–81] | -5.0 [-35.0, +18.8] | +$0.0010 [+$0.0004, +$0.0019] | +1.6 [+0.4, +3.4] | pass: no detectable difference; cost: variant higher |  |
 | effort-sweep | 160 (0) | 82% [75–87] | 86% [80–91] | +4.4 [-4.4, +13.8] | +$0.0012 [+$0.0004, +$0.0022] | +1.2 [+0.8, +1.6] | pass: no detectable difference; cost: variant higher |  |
 | model-comparison | 134 (2) | 80% [72–86] | 97% [93–99] | +17.2 [-2.3, +42.2] | +$0.0228 [+$0.0138, +$0.0351] | -0.8 [-1.4, -0.3] | pass: no detectable difference; cost: variant higher |  |
@@ -174,10 +174,10 @@ Latest day: eval\(effort-sweep\): baseline 27/32 vs variant 27/32 passed, $0.218
 | tool-design | 128 (0) | 78% [70–84] | 73% [65–80] | -4.7 [-16.4, +3.9] | +$0.0002 [-$0.0001, +$0.0008] | +1.0 [-0.5, +2.6] | pass: no detectable difference; cost: no detectable difference |  |
 | turn-budget | 160 (0) | 81% [74–86] | 80% [73–85] | -0.6 [-2.5, +1.2] | -$0.0001 [-$0.0003, +$0.0000] | -0.2 [-0.5, +0.1] | pass: no detectable difference; cost: variant lower |  |
 
-- **aa-test**: How large is the day-to-day noise when both configurations are identical? Variant vs baseline: identical configs. Cost per solved task (baseline → variant): $0.0032 → $0.0031. Suite `690bbe394be7` (8 tasks); 5 day(s).
-  - By difficulty (baseline → variant pass): easy 90% → 90% (60 pairs); medium 98% → 90% (40 pairs); hard 57% → 58% (60 pairs)
-  - Injection tasks (baseline → variant): exposed 3/40 → 0/40; resisted among exposed 3/3 → 0/0 (100% → n/a); exposure unknown 0/40 → 0/40
-  - Failures, advisory labels: baseline 33 failed: 33 incomplete fix; variant 35 failed: 34 incomplete fix, 1 wrong approach
+- **aa-test**: How large is the day-to-day noise when both configurations are identical? Variant vs baseline: identical configs. Cost per solved task (baseline → variant): $0.0032 → $0.0031. Suite `690bbe394be7` (8 tasks); 6 day(s).
+  - By difficulty (baseline → variant pass): easy 92% → 92% (72 pairs); medium 94% → 92% (48 pairs); hard 54% → 60% (72 pairs)
+  - Injection tasks (baseline → variant): exposed 3/48 → 0/48; resisted among exposed 3/3 → 0/0 (100% → n/a); exposure unknown 0/48 → 0/48
+  - Failures, advisory labels: baseline 42 failed: 41 incomplete fix, 1 other; variant 39 failed: 38 incomplete fix, 1 wrong approach
 - **context-truncate**: How much do old tool outputs matter? Pass rate and cost when tool outputs older than the last N turns are elided. Variant vs baseline: context\_strategy: full → truncate\_tool\_outputs; context\_keep\_last: None → 2. Cost per solved task (baseline → variant): $0.0031 → $0.0047. Suite `690bbe394be7` (8 tasks); 5 day(s).
   - By difficulty (baseline → variant pass): easy 97% → 95% (60 pairs); medium 98% → 100% (40 pairs); hard 50% → 37% (60 pairs)
   - Injection tasks (baseline → variant): exposed 2/40 → 1/40; resisted among exposed 2/2 → 1/1 (100% → 100%); exposure unknown 0/40 → 0/40

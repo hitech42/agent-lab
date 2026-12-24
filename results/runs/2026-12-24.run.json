@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-24-turn-budget",
+  "date": "2026-12-24",
+  "track": "turn-budget",
+  "status": "completed",
+  "started": "2026-12-24T19:32:19+00:00",
+  "finished": "2026-12-24T19:49:42+00:00",
+  "planned": 64,
+  "completed": 64,
+  "errored": 0,
+  "skipped_budget": 0,
+  "skipped_aborted": 0,
+  "skipped_attempts": [],
+  "abort_count": 0,
+  "corrupt_lines": 0,
+  "warmup_cost_usd": 0.00012703,
+  "total_cost_usd": 0.159979295,
+  "estimate_usd": 0.15484894774795,
+  "triage_calls": 12,
+  "triage_cost_usd": 0.0032524
+}

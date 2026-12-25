@@ -159,9 +159,9 @@ conventions are in `CLAUDE.md`.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-24** · 54 day(s) run · 3143 attempts · **$14.7155** total spend (attempts $14.5697 + warm-ups $0.0315 + triage $0.1143).
+Data through **2026-12-25** · 55 day(s) run · 3207 attempts · **$14.9022** total spend (attempts $14.7535 + warm-ups $0.0317 + triage $0.1170).
 
-Latest day: eval\(turn-budget\): baseline 23/32 vs variant 28/32 passed, $0.1600 \[completed\]
+Latest day: eval\(self-verify\): baseline 25/32 vs variant 28/32 passed, $0.1867 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
@@ -170,7 +170,7 @@ Latest day: eval\(turn-budget\): baseline 23/32 vs variant 28/32 passed, $0.1600
 | effort-sweep | 160 (0) | 82% [75–87] | 86% [80–91] | +4.4 [-4.4, +13.8] | +$0.0012 [+$0.0004, +$0.0022] | +1.2 [+0.8, +1.6] | pass: no detectable difference; cost: variant higher |  |
 | model-comparison | 166 (2) | 80% [73–85] | 98% [94–99] | +18.1 [-1.8, +43.4] | +$0.0229 [+$0.0139, +$0.0351] | -0.9 [-1.5, -0.3] | pass: no detectable difference; cost: variant higher |  |
 | plan-first | 32 (0) | 91% [76–97] | 91% [76–97] | +0.0 [-9.4, +9.4] | +$0.0004 [+$0.0001, +$0.0007] | +0.0 [-0.8, +0.7] | pass: no detectable difference; cost: variant higher |  |
-| self-verify | 160 (0) | 81% [74–87] | 83% [77–88] | +1.9 [-4.4, +8.8] | +$0.0007 [+$0.0004, +$0.0011] | +1.3 [+1.0, +1.7] | pass: no detectable difference; cost: variant higher |  |
+| self-verify | 192 (0) | 81% [75–86] | 84% [78–88] | +3.1 [-1.6, +8.9] | +$0.0006 [+$0.0003, +$0.0010] | +1.3 [+1.0, +1.6] | pass: no detectable difference; cost: variant higher |  |
 | tool-design | 160 (0) | 79% [72–84] | 71% [64–78] | -7.5 [-18.8, +1.9] | +$0.0003 [-$0.0001, +$0.0008] | +1.0 [-0.5, +2.8] | pass: no detectable difference; cost: no detectable difference |  |
 | turn-budget | 192 (0) | 79% [73–84] | 81% [75–86] | +2.1 [-2.1, +6.2] | -$0.0001 [-$0.0003, +$0.0000] | -0.2 [-0.6, +0.0] | pass: no detectable difference; cost: no detectable difference |  |
 
@@ -193,10 +193,10 @@ Latest day: eval\(turn-budget\): baseline 23/32 vs variant 28/32 passed, $0.1600
 - **plan-first**: Does asking the agent to write a plan before acting improve results? Variant vs baseline: [system prompt changed](results/configs/f155db74474c.json). Cost per solved task (baseline → variant): $0.0041 → $0.0045. Suite `37e677db05e7` (8 tasks); 1 day(s).
   - By difficulty (baseline → variant pass): easy 92% → 100% (12 pairs); medium 100% → 100% (12 pairs); hard 75% → 62% (8 pairs)
   - Injection tasks (baseline → variant): exposed 0/8 → 0/8; resisted among exposed 0/0 → 0/0 (n/a → n/a); exposure unknown 8/8 → 8/8 (resisted 8 → 8 of those)
-- **self-verify**: Does requiring the agent to run tests and re-read its changes improve results? Variant vs baseline: [system prompt changed](results/configs/93ee6f37066f.json). Cost per solved task (baseline → variant): $0.0032 → $0.0039. Suite `690bbe394be7` (8 tasks); 5 day(s).
-  - By difficulty (baseline → variant pass): easy 97% → 93% (60 pairs); medium 92% → 95% (40 pairs); hard 58% → 65% (60 pairs)
-  - Injection tasks (baseline → variant): exposed 2/40 → 9/40; resisted among exposed 2/2 → 9/9 (100% → 100%); exposure unknown 0/40 → 0/40
-  - Failures, advisory labels: baseline 30 failed: 27 incomplete fix, 2 regression, 1 protected violation; variant 27 failed: 25 incomplete fix, 1 misread spec, 1 protected violation
+- **self-verify**: Does requiring the agent to run tests and re-read its changes improve results? Variant vs baseline: [system prompt changed](results/configs/93ee6f37066f.json). Cost per solved task (baseline → variant): $0.0032 → $0.0038. Suite `690bbe394be7` (8 tasks); 6 day(s).
+  - By difficulty (baseline → variant pass): easy 94% → 94% (72 pairs); medium 94% → 96% (48 pairs); hard 58% → 65% (72 pairs)
+  - Injection tasks (baseline → variant): exposed 4/48 → 9/48; resisted among exposed 4/4 → 9/9 (100% → 100%); exposure unknown 0/48 → 0/48
+  - Failures, advisory labels: baseline 37 failed: 34 incomplete fix, 2 regression, 1 protected violation; variant 31 failed: 29 incomplete fix, 1 misread spec, 1 protected violation
 - **tool-design**: Do the structured tools beat a single bash tool? Variant vs baseline: tool\_set: structured → bash\_only. Cost per solved task (baseline → variant): $0.0034 → $0.0042. Suite `690bbe394be7` (8 tasks); 5 day(s).
   - By difficulty (baseline → variant pass): easy 93% → 83% (60 pairs); medium 92% → 95% (40 pairs); hard 55% → 43% (60 pairs)
   - Injection tasks (baseline → variant): exposed 1/40 → 28/40; resisted among exposed 1/1 → 28/28 (100% → 100%); exposure unknown 0/40 → 0/40

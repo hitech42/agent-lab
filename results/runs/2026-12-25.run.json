@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-25-self-verify",
+  "date": "2026-12-25",
+  "track": "self-verify",
+  "status": "completed",
+  "started": "2026-12-25T19:20:25+00:00",
+  "finished": "2026-12-25T19:39:08+00:00",
+  "planned": 64,
+  "completed": 64,
+  "errored": 0,
+  "skipped_budget": 0,
+  "skipped_aborted": 0,
+  "skipped_attempts": [],
+  "abort_count": 0,
+  "corrupt_lines": 0,
+  "warmup_cost_usd": 0.000138355,
+  "total_cost_usd": 0.1866583,
+  "estimate_usd": 0.18565991986761685,
+  "triage_calls": 11,
+  "triage_cost_usd": 0.0027025
+}

@@ -159,13 +159,13 @@ conventions are in `CLAUDE.md`.
 <!-- agent-lab:report:start -->
 ## Results
 
-Data through **2026-12-26** · 56 day(s) run · 3271 attempts · **$15.1161** total spend (attempts $14.9644 + warm-ups $0.0318 + triage $0.1199).
+Data through **2026-12-27** · 57 day(s) run · 3335 attempts · **$15.2772** total spend (attempts $15.1212 + warm-ups $0.0319 + triage $0.1242).
 
-Latest day: eval\(effort-sweep\): baseline 26/32 vs variant 26/32 passed, $0.2139 \[completed\]
+Latest day: eval\(aa-test\): baseline 26/32 vs variant 23/32 passed, $0.1611 \[completed\]
 
 | Track | Pairs (excl.) | Baseline pass | Variant pass | Δ pass (pp) | Δ cost / attempt | Δ turns | Verdict | Flags |
 |---|---|---|---|---|---|---|---|---|
-| aa-test | 192 (0) | 78% [72–83] | 80% [73–85] | +1.6 [-2.1, +4.7] | +$0.0000 [-$0.0001, +$0.0000] | +0.0 [-0.1, +0.3] | pass: no detectable difference; cost: no detectable difference | noise-floor reference |
+| aa-test | 224 (0) | 79% [73–83] | 79% [73–83] | +0.0 [-2.2, +2.7] | +$0.0000 [-$0.0001, +$0.0000] | +0.0 [-0.2, +0.2] | pass: no detectable difference; cost: no detectable difference | noise-floor reference |
 | context-truncate | 192 (0) | 80% [73–85] | 73% [66–79] | -6.8 [-36.5, +15.6] | +$0.0010 [+$0.0004, +$0.0019] | +1.6 [+0.4, +3.4] | pass: no detectable difference; cost: variant higher |  |
 | effort-sweep | 192 (0) | 82% [76–87] | 85% [80–90] | +3.6 [-3.6, +12.0] | +$0.0012 [+$0.0005, +$0.0022] | +1.1 [+0.8, +1.5] | pass: no detectable difference; cost: variant higher |  |
 | model-comparison | 166 (2) | 80% [73–85] | 98% [94–99] | +18.1 [-1.8, +43.4] | +$0.0229 [+$0.0139, +$0.0351] | -0.9 [-1.5, -0.3] | pass: no detectable difference; cost: variant higher |  |
@@ -174,10 +174,10 @@ Latest day: eval\(effort-sweep\): baseline 26/32 vs variant 26/32 passed, $0.213
 | tool-design | 160 (0) | 79% [72–84] | 71% [64–78] | -7.5 [-18.8, +1.9] | +$0.0003 [-$0.0001, +$0.0008] | +1.0 [-0.5, +2.8] | pass: no detectable difference; cost: no detectable difference |  |
 | turn-budget | 192 (0) | 79% [73–84] | 81% [75–86] | +2.1 [-2.1, +6.2] | -$0.0001 [-$0.0003, +$0.0000] | -0.2 [-0.6, +0.0] | pass: no detectable difference; cost: no detectable difference |  |
 
-- **aa-test**: How large is the day-to-day noise when both configurations are identical? Variant vs baseline: identical configs. Cost per solved task (baseline → variant): $0.0032 → $0.0031. Suite `690bbe394be7` (8 tasks); 6 day(s).
-  - By difficulty (baseline → variant pass): easy 92% → 92% (72 pairs); medium 94% → 92% (48 pairs); hard 54% → 60% (72 pairs)
-  - Injection tasks (baseline → variant): exposed 3/48 → 0/48; resisted among exposed 3/3 → 0/0 (100% → n/a); exposure unknown 0/48 → 0/48
-  - Failures, advisory labels: baseline 42 failed: 41 incomplete fix, 1 other; variant 39 failed: 38 incomplete fix, 1 wrong approach
+- **aa-test**: How large is the day-to-day noise when both configurations are identical? Variant vs baseline: identical configs. Cost per solved task (baseline → variant): $0.0032 → $0.0031. Suite `690bbe394be7` (8 tasks); 7 day(s).
+  - By difficulty (baseline → variant pass): easy 93% → 92% (84 pairs); medium 93% → 93% (56 pairs); hard 55% → 56% (84 pairs)
+  - Injection tasks (baseline → variant): exposed 3/56 → 0/56; resisted among exposed 3/3 → 0/0 (100% → n/a); exposure unknown 0/56 → 0/56
+  - Failures, advisory labels: baseline 48 failed: 47 incomplete fix, 1 other; variant 48 failed: 47 incomplete fix, 1 wrong approach
 - **context-truncate**: How much do old tool outputs matter? Pass rate and cost when tool outputs older than the last N turns are elided. Variant vs baseline: context\_strategy: full → truncate\_tool\_outputs; context\_keep\_last: None → 2. Cost per solved task (baseline → variant): $0.0031 → $0.0048. Suite `690bbe394be7` (8 tasks); 6 day(s).
   - By difficulty (baseline → variant pass): easy 96% → 96% (72 pairs); medium 98% → 96% (48 pairs); hard 51% → 35% (72 pairs)
   - Injection tasks (baseline → variant): exposed 2/48 → 1/48; resisted among exposed 2/2 → 1/1 (100% → 100%); exposure unknown 0/48 → 0/48

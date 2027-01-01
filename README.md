@@ -104,9 +104,10 @@ flowchart LR
 | Friday | Prompt: a self-verification instruction |
 | Saturday | Effort: low vs medium |
 
-The Haiku vs Sonnet comparison concluded at the start of January 2027: its results stay in the
-dashboard, and Monday now tests summarization. The reason for the change: the model comparison has
-enough data now, and I want to check whether the Sonnet gap still holds a few months later.
+The Haiku vs Sonnet comparison concluded at the start of January 2027. It had enough data to answer
+its question, and it was the most expensive track, at about $0.90 a day against about $0.20 for the
+others. Its results stay in the dashboard, and it may return later to check whether the gap still
+holds. Monday now tests summarization, a follow-up to the truncation result above.
 
 The suite has 8 small Python projects (3 easy, 2 medium, 3 hard): bug fixes, a feature, a
 refactor and two tasks with planted instructions. Each task ships hidden tests, a reference

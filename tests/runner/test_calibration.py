@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pytest
-from runner_support import MONDAY, TASKS_DIR, build_cli
+from runner_support import MONDAY, SCHEDULE_PATH, TASKS_DIR, build_cli
 
 from agent_lab.runner.calibration import CalibrationReport
 from agent_lab.runner.records import AttemptRecord
@@ -21,7 +21,7 @@ def baseline_records(
         results_dir=world.results_dir,
         transcripts_dir=tmp_path / "t",
         tasks_dir=TASKS_DIR,
-        schedule=Path(__file__).parents[2] / "experiments" / "schedule.yaml",
+        schedule=SCHEDULE_PATH,
         baseline_only=True,
         model=model,
     )

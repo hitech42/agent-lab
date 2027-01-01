@@ -49,7 +49,11 @@ from agent_lab.runner.warmup import CacheWarmer
 from agent_lab.runner.wiring import AgentFactory, MissingApiKeyError
 
 REPO = Path(__file__).resolve().parents[2]
-SCHEDULE_PATH = REPO / "experiments" / "schedule.yaml"
+# A frozen copy of experiments/ (schedule and prompts) as it was until January 2027, when Monday
+# compared models. These tests are about the runner, not about what is scheduled, so replacing a
+# track must not break them: never update the copy. test_live_schedule.py guards the live one.
+SCHEDULE_PATH = Path(__file__).parent / "fixtures" / "experiments" / "schedule.yaml"
+LIVE_SCHEDULE_PATH = REPO / "experiments" / "schedule.yaml"
 TASKS_DIR = Path(__file__).parent / "fixtures" / "tasks"  # tiny stand-ins, same ids
 REAL_TASKS_DIR = REPO / "tasks"
 PROVENANCE = Provenance(
@@ -331,7 +335,7 @@ def build_world(
 
 
 def write_schedule(tmp_path: Path, mutate: Callable[[dict[str, Any]], None]) -> Path:
-    """Copy the real schedule and prompts into tmp_path after applying ``mutate`` to the YAML."""
+    """Copy the frozen schedule and prompts into tmp_path after applying ``mutate`` to the YAML."""
     import shutil
 
     raw = yaml.safe_load(SCHEDULE_PATH.read_text())
@@ -365,7 +369,7 @@ class CliWorld:
         return self.tmp_path / "results"
 
     def run(self, *args: str, track_dir: bool = True) -> tuple[int, str]:
-        """Run `agent-lab run ...` with the real tasks/schedule and tmp results/transcripts."""
+        """Run `agent-lab run ...` with the fixture tasks/schedule and tmp results/transcripts."""
         argv = ["run", "--tasks-dir", str(TASKS_DIR), "--schedule", str(SCHEDULE_PATH)]
         if track_dir:
             argv += [

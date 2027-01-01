@@ -27,11 +27,15 @@ cost_defaults:
 # Tracks are keyed by ISO weekday (1 = Monday ... 7 = Sunday). Exactly one per weekday.
 tracks:
   1:
-    name: model-comparison
-    question: Does claude-sonnet-5-5 solve more tasks than claude-haiku-5-5, and at what cost?
-    variant: {model: claude-sonnet-5-5}
-    daily_max_cost_usd: 3.00
-    attempt_max_cost_usd: 0.50
+    name: context-summarize
+    question: >-
+      Does replacing old turns with a model-written summary save cost without hurting
+      the pass rate?
+    variant:
+      context_strategy: summarize
+      context_after_turns: 3
+      context_keep_last: 2
+      context_summary_max_tokens: 1024
   2:
     name: tool-design
     question: Do the structured tools beat a single bash tool?

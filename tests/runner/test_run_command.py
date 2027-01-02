@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from runner_support import (
     MONDAY,
-    SCHEDULE_PATH,
+    REAL_TASKS_DIR,
     SUNDAY,
     FakeGrader,
     auth_error,
@@ -275,7 +275,7 @@ def test_an_invalid_schedule_is_a_configuration_error(tmp_path: Path) -> None:
     )
     world = build_cli(tmp_path)
     argv = ["run", "--date", MONDAY, "--schedule", str(path), "--results-dir", str(tmp_path / "r")]
-    code = world.cli.run([*argv, "--tasks-dir", str(SCHEDULE_PATH.parents[1] / "tasks")])
+    code = world.cli.run([*argv, "--tasks-dir", str(REAL_TASKS_DIR)])
     assert code == 1 and "invalid schedule" in world.out.getvalue()
     assert world.client.requests == []
 

@@ -1,3 +1,5 @@
+"""ExperimentSchedule against the frozen schedule; test_live_schedule.py guards the live one."""
+
 from datetime import date
 from pathlib import Path
 
@@ -275,7 +277,7 @@ def test_hash_ignores_the_name_but_not_a_one_character_prompt_edit() -> None:
     assert ExperimentSchedule.config_hash(edited) != ExperimentSchedule.config_hash(config())
 
 
-def test_real_schedule_path_exists() -> None:
+def test_frozen_schedule_path_exists() -> None:
     assert SCHEDULE_PATH.is_file()
 
 
@@ -303,7 +305,7 @@ def test_a_track_can_override_effort_with_a_valid_level(tmp_path: Path) -> None:
     assert "track 4 (turn-budget)" in text and "effort" in text
 
 
-def test_every_track_name_is_unique_in_the_real_schedule() -> None:
+def test_every_track_name_is_unique_in_the_frozen_schedule() -> None:
     names = [schedule().track_for(date(2026, 11, d)).track.name for d in range(2, 9)]
     assert len(set(names)) == 7 and names.count("tool-design") == 1
 
@@ -344,7 +346,7 @@ def test_every_hash_that_ran_before_message_caching_is_unchanged() -> None:
     assert hash_of(unscheduled) == "7f8e50e2ce25"  # the track left the schedule, the file stays
 
 
-def test_the_scheduled_baseline_caches_messages_and_every_track_inherits_it() -> None:
+def test_the_frozen_baseline_caches_messages_and_every_track_inherits_it() -> None:
     sched = schedule()
     assert sched.baseline.cache_messages is True
     for name in ("model-comparison", "tool-design", "context-truncate", "turn-budget"):

@@ -19,7 +19,7 @@ From the first frozen series, **Nov 15 – Dec 17, 2026**: the same baseline and
 
 Baseline: `claude-haiku-5-5` at effort `low`, structured tools, full history, 15 turns.
 
-| Question (one per weekday) | Pass rate, baseline → variant | Cost per solved task | Takeaway |
+| Question (one per track in this series) | Pass rate, baseline → variant | Cost per solved task | Takeaway |
 |---|---|---|---|
 | **A/A noise floor:** identical configs | 79% → 78% | $0.0032 → $0.0031 | Two identical configs agree within about 1–2 points: the yardstick for everything else |
 | **Model:** Haiku → Sonnet | 80% → **97%** | $0.0033 → $0.026 (**8×**) | On the hard tasks 54% → 100%. Sonnet buys reliability on hard problems at 8× the cost per solved task |
@@ -97,12 +97,17 @@ flowchart LR
 | Weekday | Question |
 |---|---|
 | Sunday | A/A: identical configurations (noise floor) |
-| Monday | Model: Haiku vs Sonnet |
+| Monday | Context: full history vs model-written summaries |
 | Tuesday | Tools: structured tools vs a single bash tool |
 | Wednesday | Context: full history vs truncated tool outputs |
 | Thursday | Turn budget: 15 vs 6 |
 | Friday | Prompt: a self-verification instruction |
 | Saturday | Effort: low vs medium |
+
+The Haiku vs Sonnet comparison concluded at the start of January 2027. It had enough data to answer
+its question, and it was the most expensive track, at about $0.90 a day against about $0.20 for the
+others. Its results stay in the dashboard, and it may return later to check whether the gap still
+holds. Monday now tests summarization, a follow-up to the truncation result above.
 
 The suite has 8 small Python projects (3 easy, 2 medium, 3 hard): bug fixes, a feature, a
 refactor and two tasks with planted instructions. Each task ships hidden tests, a reference
@@ -130,8 +135,8 @@ and pass with the solution.
   abort on authentication or billing errors, and a failed workflow (so GitHub sends an email)
   whenever a day aborts. Actions are pinned to commit SHAs.
 - **Cost is a first-class metric.** Prompt caching of the conversation cut cost by 39%
-  in a 64-attempt A/B calibration run ($0.130 → $0.080; pass rates 81% vs 84%). A Haiku day costs about $0.15–0.21 and a
-  Sonnet day about $0.90, roughly $8 a month.
+  in a 64-attempt A/B calibration run ($0.130 → $0.080; pass rates 81% vs 84%). Daily runs are
+  now Haiku-only, at about $0.15–0.21 a day, roughly $6 a month; a Sonnet day used to cost about $0.90.
 
 ## Limits
 

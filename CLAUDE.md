@@ -117,6 +117,11 @@ directly; no agent frameworks.
 - Runner and report tests use the tiny stand-in tasks in `tests/runner/fixtures/tasks/` (same
   ids, categories and tiers as the first three real tasks), so they do not change when the real
   suite does; only tests that need real grading use `tasks/`.
+- They also use a frozen schedule, `tests/runner/fixtures/experiments/` (`SCHEDULE_PATH`: the schedule and prompts as they
+  were before Monday changed in January 2027), so replacing a track does not break tests that are not about it. Never
+  update that copy. `tests/runner/test_live_schedule.py` guards the live `experiments/schedule.yaml`: weekday names,
+  overrides, every config hash, models, caps, `cost_defaults` and the registry/publish round trip. A deliberate schedule
+  change updates its table in the same PR.
 - Tests marked `@pytest.mark.isolation` (`tests/isolation/`) need Linux, passwordless sudo and
   the sandbox user, and are skipped everywhere else; CI runs them in their own job with
   `uv run pytest -m isolation`. They are also `slow`.
@@ -198,7 +203,7 @@ values (models in `config/pricing.yaml`, existing prompt files in `experiments/p
 
 | Day | Track | Variant (vs baseline) | Daily cap | Expected cost* |
 |---|---|---|---|---|
-| Mon | `model-comparison` | `model: claude-sonnet-5-5` | $3.00 (attempt $0.50) | about $1.5 |
+| Mon | `context-summarize` | `context_strategy: summarize`, `context_after_turns: 3`, `context_keep_last: 2`, `context_summary_max_tokens: 1024` | $1.00 | about $0.3 |
 | Tue | `tool-design` | `tool_set: bash_only` | $1.00 | about $0.3 |
 | Wed | `context-truncate` | `context_strategy: truncate_tool_outputs`, `context_keep_last: 2` | $1.00 | about $0.3 |
 | Thu | `turn-budget` | `max_turns: 6` | $1.00 | about $0.3 |
@@ -207,9 +212,12 @@ values (models in `config/pricing.yaml`, existing prompt files in `experiments/p
 | Sun | `aa-test` | none (identical configs) | $1.00 | about $0.3 |
 
 *8 tasks x 4 trials per side. Default attempt cap $0.15. Track names are unique per behavior: one
-weekday each. The baseline is haiku at **effort low**, so every track compares against that, and
-Monday compares haiku-low with sonnet-low. `cost_defaults` (haiku 0.004, sonnet 0.04 per attempt)
-follow the calibration means; the estimator uses history per config hash once there is some.
+weekday each. The baseline is haiku at **effort low**, so every track compares against that.
+Every scheduled config is haiku: Monday was `model-comparison` (haiku-low against sonnet-low, $3.00 a day) until the
+start of January 2027, when it was replaced to cut API cost; its results stay in `results/` and the report.
+`cost_defaults` (haiku 0.004, sonnet 0.04 per attempt) follow the calibration means; the estimator uses history per
+config hash once there is some. The sonnet entries there and in `config/pricing.yaml` stay: old results and
+`calibrate.py --model` use them.
 
 **Baseline effort (calibration outcome).** At effort low, haiku passed 78% of the 8-task suite
 (25/32; easy 92%, medium 75%, hard 67%), against about 90% at medium; sonnet at low passed 100%.
@@ -223,11 +231,12 @@ which only makes the daily cap more conservative.
 
 **Baseline message caching and the configuration freeze.** The baseline sets `cache_messages: true`, so
 every track inherits it. This intentionally changes every scheduled `config_hash` (baseline and aa-test
-`0d83bf23c762` to `f7dddf5269a8`, each track's variant too; the pins are in `tests/runner/test_schedule.py`)
+`0d83bf23c762` to `f7dddf5269a8`, each track's variant too; the live pins are in `tests/runner/test_live_schedule.py`)
 and therefore starts a new report series for every track. **Configuration freeze:** from the first daily run
 with these hashes, make no config, prompt, schedule or task-suite changes to the scheduled tracks for about
 four weeks, so each series can accumulate enough pairs (any such change starts another series). Calibration
-runs into scratch directories and documentation changes are not affected.
+runs into scratch directories and documentation changes are not affected. After that first series (Nov 15 to Dec 17, 2026),
+only Monday changed, in January 2027; the baseline, the other six tracks and the suite kept their hashes and series.
 
 **Resuming:** Phase 4 always calls `agent-lab run --resume`, which is safe unconditionally: with
 no JSONL for the date it is a normal run, with a finished day it prints "already done", and
@@ -444,16 +453,22 @@ calls `fresh()` once per attempt (stateless strategies return themselves, `Summa
   `ModelClient` (retries). `Agent` charges each returned `ContextCall` to the attempt's `Budget` and records a
   `ContextCallTrace` in `AttemptTrace.context_calls`, apart from `turns` (turn counts stay comparable). Trace token,
   latency and retry totals include those calls, so record tokens and `cost_usd` agree; records add `context_calls` and
-  `context_call_tokens` (default 0). Not scheduled yet; try it with `scripts/calibrate.py`.
+  `context_call_tokens` (default 0). Scheduled on Mondays as `context-summarize` (3, 2, 1024):
+  - **Why `after_turns` is 3.** A summary is written only once more than `after_turns` turns are complete. Of 992
+    baseline attempts in December 2026, about 27% were long enough to trigger at 4 and about 52% at 3.
+  - **Why `summary_max_tokens` is 1024.** Thinking counts toward `max_tokens`, and past triage calls (same model and
+    effort) used a median of about 248 output tokens for a much shorter reply. `Summarize` does not check `stop_reason`,
+    so a cut-off or empty summary would silently replace the old turns, and the records would not show it (they hold
+    only the count and tokens of the calls).
 
 **Calibrating a strategy:** `uv run python scripts/calibrate.py --context SPEC`, with SPEC `full`,
-`truncate_tool_outputs:keep_last=2` or `summarize:after_turns=4,keep_last=2,summary_max_tokens=400`.
+`truncate_tool_outputs:keep_last=2` or `summarize:after_turns=3,keep_last=2,summary_max_tokens=1024`.
 
 **Caching.** With `cache_messages` the conversation is cached too; see Message caching below for how it composes
 with these strategies (truncation and summarization change the prefix, which breaks the cache from the first changed block).
 
 **config_hash.** `None`-valued fields are left out of the canonical JSON, so adding optional fields did not change any
-existing hash; `tests/runner/test_schedule.py` pins every track's hash twice: with `cache_messages` stripped (None), where
+existing hash; `tests/runner/test_schedule.py` pins every track's hash in the frozen test schedule twice: with `cache_messages` stripped (None), where
 the pre-caching values (baseline `0d83bf23c762`, plus `context-truncate` and the unscheduled `plan-first`) prove the rule, and
 as scheduled (baseline `f7dddf5269a8`). `None`, `true` and `false` are three different hashes. Registry files
 (`results/configs`) omit `None` fields too, so old-style configs are stored exactly as before. `ConfigRecord` carries
@@ -600,13 +615,13 @@ inside the target, the failure labels per config (counts, the triage cost, and o
 attempt with its label, source and note, to check the labels on a real run), and the projected cost of a
 day. Running it again into the same
 `--results-dir` (each run takes the next calendar day with no results there) shows configs side
-by side, for example `--model claude-sonnet-5-5 --trials 2` to see whether Monday's comparison is
-off the ceiling. Procedure: `uv run python scripts/calibrate.py --trials 4`; adjust tasks outside
+by side, for example `--model claude-sonnet-5-5 --trials 2` to see whether the suite still
+separates the two models. Procedure: `uv run python scripts/calibrate.py --trials 4`; adjust tasks outside
 the band (too easy: add a second cause, move the contract into a docstring, add a decoy; too
 hard: state the requirement more plainly or drop an assertion that was not really stated); re-run
 only those tasks (`--tasks`, `--trials 6` for borderline ones); once the baseline is inside the
 band run the new tasks once with Sonnet. With 4 trials a rate moves in steps of 25%, so treat
-the band as a guide. After calibration update `cost_defaults` and the Monday `trials_per_task` in
+the band as a guide. After calibration update `cost_defaults` in
 `experiments/schedule.yaml`: the estimator falls back to `cost_defaults` for tasks without
 history.
 

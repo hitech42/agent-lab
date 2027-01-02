@@ -10,6 +10,7 @@ import pytest
 from pydantic import ValidationError
 from runner_support import (
     MONDAY,
+    SCHEDULE_PATH,
     TASKS_DIR,
     build_cli,
     build_world,
@@ -175,7 +176,7 @@ def calibration_args(world, **overrides) -> RunArgs:  # type: ignore[no-untyped-
         "results_dir": world.results_dir,
         "transcripts_dir": world.tmp_path / "transcripts",
         "tasks_dir": TASKS_DIR,
-        "schedule": Path(__file__).parents[2] / "experiments" / "schedule.yaml",
+        "schedule": SCHEDULE_PATH,
         "baseline_only": True,
     }
     return RunArgs(**{**values, **overrides})
